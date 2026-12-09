@@ -256,8 +256,8 @@ defmodule Kalyna.Translations do
     "agila metoder (Scrum)" => "agile methods (Scrum)",
     "Profilbild" => "Portrait",
     "Kalyna Solutions AB logga" => "Kalyna Solutions AB logo",
-    "Kalyna Solutions AB: fullstack-utveckling i Stockholm, med kalynabär och kretsbanor över stadens silhuett." =>
-      "Kalyna Solutions AB: full-stack development in Stockholm, with kalyna berries and circuit traces above the skyline.",
+    "Kalyna Solutions AB erbjuder fullstackutveckling, DevOps och teknisk teamledning. Porträtt av Daniel Jonsson mot en bakgrund av Västra Långängskärret på Lidingö." =>
+      "Kalyna Solutions AB offers full-stack development, DevOps and technical team leadership. Portrait of Daniel Jonsson against a backdrop of Västra Långängskärret on Lidingö.",
     "Egenkonsult i Stockholm som erbjuder fullstack-utveckling." =>
       "Independent consultant in Stockholm offering full-stack development.",
     "Företagslogotyp för Kalyna Solutions AB." => "Company logo for Kalyna Solutions AB.",

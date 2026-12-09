@@ -2,7 +2,6 @@ defmodule Kalyna.SocialMetadataTest do
   use ExUnit.Case, async: true
 
   @origin "https://www.kalyna.se"
-  @image "#{@origin}/images/social-card.png"
 
   for lang <- ["sv", "en"], source <- [:template, :published] do
     test "#{lang} #{source} has consistent sharing metadata" do
@@ -26,8 +25,8 @@ defmodule Kalyna.SocialMetadataTest do
       metadata = metadata(html)
       assert html =~ ~s(rel="canonical" href="#{@origin}#{path}")
       assert metadata["og:url"] == "#{@origin}#{path}"
-      assert metadata["og:image"] == @image
-      assert metadata["twitter:image"] == @image
+      assert metadata["og:image"] == "#{@origin}/images/social-portrait-#{lang}.png"
+      assert metadata["twitter:image"] == metadata["og:image"]
       assert metadata["og:image:type"] == "image/png"
       assert metadata["og:image:width"] == "1200"
       assert metadata["og:image:height"] == "630"
@@ -52,13 +51,13 @@ defmodule Kalyna.SocialMetadataTest do
                  )
 
         assert metadata["og:image:alt"] ==
-                 "Kalyna Solutions AB: full-stack development in Stockholm, with kalyna berries and circuit traces above the skyline."
+                 "Kalyna Solutions AB offers full-stack development, DevOps and technical team leadership. Portrait of Daniel Jonsson against a backdrop of Västra Långängskärret on Lidingö."
       else
         assert metadata["og:description"] =~
                  if(unquote(source) == :template, do: "Egenkonsult", else: "Daniel Jonsson")
 
         assert metadata["og:image:alt"] ==
-                 "Kalyna Solutions AB: fullstack-utveckling i Stockholm, med kalynabär och kretsbanor över stadens silhuett."
+                 "Kalyna Solutions AB erbjuder fullstackutveckling, DevOps och teknisk teamledning. Porträtt av Daniel Jonsson mot en bakgrund av Västra Långängskärret på Lidingö."
       end
 
       refute html =~ "raw.githubusercontent.com"
@@ -84,12 +83,15 @@ defmodule Kalyna.SocialMetadataTest do
     refute metadata["og:locale:alternate"]
   end
 
-  test "the deployed preview image matches its declared dimensions" do
-    source = File.read!(Path.expand("../extra/images/social-card.png", __DIR__))
-    deployed = File.read!(Path.expand("../docs/images/social-card.png", __DIR__))
-    assert source == deployed
-    assert <<137, 80, 78, 71, 13, 10, 26, 10, _::binary>> = deployed
-    assert <<_::binary-size(16), 1200::32, 630::32, _::binary>> = deployed
+  test "the deployed preview images match their declared dimensions" do
+    for lang <- ["sv", "en"] do
+      filename = "social-portrait-#{lang}.png"
+      source = File.read!(Path.expand("../extra/images/#{filename}", __DIR__))
+      deployed = File.read!(Path.expand("../docs/images/#{filename}", __DIR__))
+      assert source == deployed
+      assert <<137, 80, 78, 71, 13, 10, 26, 10, _::binary>> = deployed
+      assert <<_::binary-size(16), 1200::32, 630::32, _::binary>> = deployed
+    end
   end
 
   defp render(page) do

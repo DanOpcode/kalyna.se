@@ -7,7 +7,7 @@ defmodule Kalyna.SocialMetadataTest do
     test "#{lang} #{source} has consistent sharing metadata" do
       lang = unquote(lang)
       path = if lang == "en", do: "/en/", else: "/"
-      image = "#{@origin}/images/social-card-#{lang}.png"
+      image = "#{@origin}/images/social-portrait-#{lang}.png"
 
       title =
         if lang == "en",
@@ -55,13 +55,13 @@ defmodule Kalyna.SocialMetadataTest do
                  )
 
         assert metadata["og:image:alt"] ==
-                 "Kalyna Solutions AB: full-stack development in Stockholm, with kalyna berries and circuit traces above the skyline."
+                 "Kalyna Solutions AB offers full-stack development, DevOps and technical team leadership. Portrait of Daniel Jonsson against a backdrop of Västra Långängskärret on Lidingö."
       else
         assert metadata["og:description"] =~
                  if(unquote(source) == :template, do: "Egenkonsult", else: "Daniel Jonsson")
 
         assert metadata["og:image:alt"] ==
-                 "Kalyna Solutions AB: fullstack-utveckling i Stockholm, med kalynabär och kretsbanor över stadens silhuett."
+                 "Kalyna Solutions AB erbjuder fullstackutveckling, DevOps och teknisk teamledning. Porträtt av Daniel Jonsson mot en bakgrund av Västra Långängskärret på Lidingö."
       end
 
       refute html =~ "raw.githubusercontent.com"
@@ -91,14 +91,14 @@ defmodule Kalyna.SocialMetadataTest do
     assert metadata["twitter:title"] == metadata["og:title"]
     assert metadata["og:description"] == "A specific page."
     assert metadata["robots"] == "max-image-preview:large"
-    assert metadata["og:image"] == "#{@origin}/images/social-card-en.png"
+    assert metadata["og:image"] == "#{@origin}/images/social-portrait-en.png"
     refute html =~ "hreflang="
     refute metadata["og:locale:alternate"]
   end
 
   for lang <- ["sv", "en"] do
     test "the #{lang} deployed preview image matches its declared dimensions" do
-      filename = "social-card-#{unquote(lang)}.png"
+      filename = "social-portrait-#{unquote(lang)}.png"
       deployed = File.read!(Path.expand("../docs/images/#{filename}", __DIR__))
 
       assert <<137, 80, 78, 71, 13, 10, 26, 10, 13::32, "IHDR", 1200::32, 630::32, _::binary>> =

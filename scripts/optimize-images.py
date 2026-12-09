@@ -25,7 +25,7 @@ run([magick, *(str(images / f"favicon-{size}x{size}.png") for size in (16, 32, 4
      str(output / "favicon.ico")], check=True)
 
 original_total = optimized_total = 0
-for filename, colors in (("social-card-en.png", 192), ("social-card-sv.png", 192),
+for filename, colors in (("social-portrait-en.png", 192), ("social-portrait-sv.png", 192),
                          ("favicon-512x512.png", 256)):
     source = ROOT / "assets/image-sources" / filename
     target = images / filename

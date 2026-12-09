@@ -12,6 +12,7 @@ defmodule Kalyna.RootLayout do
     lang = Map.get(assigns.page, :lang, "sv")
     permalink = Map.get(assigns.page, :permalink, "/")
     base_url = assigns.site.config.url
+    image_lang = if lang == "en", do: "en", else: "sv"
 
     title =
       [assigns.page[:title], "Kalyna Solutions AB"]
@@ -27,7 +28,13 @@ defmodule Kalyna.RootLayout do
           assigns.page[:description] ||
             t(lang, "Egenkonsult i Stockholm som erbjuder fullstack-utveckling."),
         canonical_url: URI.merge(base_url, permalink) |> URI.to_string(),
-        social_image_url: URI.merge(base_url, "/images/social-card.png") |> URI.to_string(),
+        social_image_url:
+          URI.merge(base_url, "/images/social-portrait-#{image_lang}.png") |> URI.to_string(),
+        social_image_alt:
+          t(
+            lang,
+            "Kalyna Solutions AB erbjuder fullstackutveckling, DevOps och teknisk teamledning. Porträtt av Daniel Jonsson mot en bakgrund av Västra Långängskärret på Lidingö."
+          ),
         locale: if(lang == "en", do: "en_GB", else: "sv_SE"),
         alternate_locale: if(lang == "en", do: "sv_SE", else: "en_GB"),
         translated_homepage: permalink in ["/", "/en/"],
@@ -118,12 +125,7 @@ defmodule Kalyna.RootLayout do
         <meta property="og:image:height" content="630" />
         <meta
           property="og:image:alt"
-          content={
-            t(
-              @lang,
-              "Kalyna Solutions AB: fullstack-utveckling i Stockholm, med kalynabär och kretsbanor över stadens silhuett."
-            )
-          }
+          content={@social_image_alt}
         />
 
         <meta name="twitter:card" content="summary_large_image" />
@@ -133,12 +135,7 @@ defmodule Kalyna.RootLayout do
         <meta name="twitter:image" content={@social_image_url} />
         <meta
           name="twitter:image:alt"
-          content={
-            t(
-              @lang,
-              "Kalyna Solutions AB: fullstack-utveckling i Stockholm, med kalynabär och kretsbanor över stadens silhuett."
-            )
-          }
+          content={@social_image_alt}
         />
         <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />

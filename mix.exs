@@ -26,7 +26,6 @@ defmodule Kalyna.MixProject do
       {:tableau, "~> 0.31.0"},
       {:tailwind, "~> 0.5.1", runtime: Mix.env() == :dev},
       {:phoenix_live_view, "~> 1.2.12"},
-      {:jason, "~> 1.4"},
       {:mdex, "~> 0.15.1"},
       {:tableau_dev_server, "~> 0.1.0", only: :dev}
 

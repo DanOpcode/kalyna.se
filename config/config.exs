@@ -8,12 +8,8 @@ config :tableau, :reloader,
     ~r"^extra/"
   ]
 
-config :web_dev_utils, :reload_log, true
-# uncomment this if you use something like ngrok
-# config :web_dev_utils, :reload_url, "'wss://' + location.host + '/ws'"
-
 config :tailwind,
-  version: "4.3.3",
+  version: "4.3.5",
   default: [
     args: ~w(
     --input=assets/css/site.css
@@ -25,21 +21,24 @@ config :tableau, :assets, tailwind: {Tailwind, :install_and_run, [:default, ~w(-
 
 config :tableau, :config,
   url: "http://localhost:4999",
-  out_dir: "docs",
-  markdown: [
-    mdex: [
-      extension: [
-        table: true,
-        header_ids: "",
-        tasklist: true,
-        strikethrough: true,
-        autolink: true,
-        alerts: true,
-        footnotes: true
-      ],
-      render: [unsafe: true],
-      syntax_highlight: [formatter: {:html_inline, theme: "neovim_dark"}]
-    ]
+  out_dir: "docs"
+
+config :mdex_native, syntax_highlighter: :lumis
+
+config :tableau, Tableau.MDExExtension,
+  extension: [
+    table: true,
+    header_id_prefix: "",
+    tasklist: true,
+    strikethrough: true,
+    autolink: true,
+    alerts: true,
+    footnotes: true
+  ],
+  render: [unsafe: true],
+  syntax_highlight: [
+    engine: :lumis,
+    opts: [formatter: {:html_inline, theme: "neovim_dark"}]
   ]
 
 config :tableau, Tableau.PageExtension, enabled: true

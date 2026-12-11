@@ -8,6 +8,12 @@ defmodule Kalyna.RootLayout do
   @external_resource Path.expand("../../assets/js/theme.js", __DIR__)
   @theme_script File.read!(@external_resource)
 
+  if Mix.env() == :dev do
+    defp live_reload(assigns), do: Phoenix.HTML.raw(TableauDevServer.live_reload(assigns))
+  else
+    defp live_reload(_assigns), do: ""
+  end
+
   def template(assigns) do
     lang = Map.get(assigns.page, :lang, "sv")
     permalink = Map.get(assigns.page, :permalink, "/")
@@ -166,7 +172,7 @@ defmodule Kalyna.RootLayout do
         </main>
       </body>
 
-      {if Mix.env() == :dev, do: Phoenix.HTML.raw(Tableau.live_reload(assigns))}
+      {live_reload(assigns)}
     </html>
     """
     |> Phoenix.HTML.Safe.to_iodata()

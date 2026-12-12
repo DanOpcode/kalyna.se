@@ -38,6 +38,9 @@ defmodule Kalyna.SocialMetadataTest do
       assert metadata["twitter:title"] == metadata["og:title"]
       assert metadata["twitter:description"] == metadata["og:description"]
       assert metadata["description"] == metadata["og:description"]
+      assert metadata["robots"] == "max-image-preview:large"
+      assert metadata["author"] == "Daniel Jonsson"
+      assert metadata["referrer"] == "strict-origin-when-cross-origin"
       assert metadata["og:image:alt"] == metadata["twitter:image:alt"]
       assert metadata["twitter:card"] == "summary_large_image"
       assert metadata["twitter:creator"] == "@DanOpcode"
@@ -66,6 +69,13 @@ defmodule Kalyna.SocialMetadataTest do
     end
   end
 
+  for directory <- ["extra", "docs"] do
+    test "#{directory} 404 page remains noindex" do
+      html = File.read!(Path.expand("../#{unquote(directory)}/404.html", __DIR__))
+      assert metadata(html)["robots"] == "noindex"
+    end
+  end
+
   test "other pages keep their own canonical URL and metadata" do
     html =
       render(%{
@@ -80,6 +90,7 @@ defmodule Kalyna.SocialMetadataTest do
     assert metadata["og:title"] == "Example | Kalyna Solutions AB"
     assert metadata["twitter:title"] == metadata["og:title"]
     assert metadata["og:description"] == "A specific page."
+    assert metadata["robots"] == "max-image-preview:large"
     refute html =~ "hreflang="
     refute metadata["og:locale:alternate"]
   end

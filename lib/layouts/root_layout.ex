@@ -132,6 +132,8 @@ defmodule Kalyna.RootLayout do
           <%= Phoenix.HTML.raw(@theme_script) %>
         </script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a" />
 
         <link
           :if={@translated_homepage}
@@ -173,7 +175,9 @@ defmodule Kalyna.RootLayout do
           name="twitter:image:alt"
           content={t(@lang, :social_image_alt)}
         />
+        <link rel="manifest" href="/site.webmanifest" />
         <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48x48.png" />

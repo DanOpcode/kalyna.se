@@ -42,18 +42,11 @@ Browser tests use the current mise-managed `@playwright/cli` and matching Chromi
 
 ExUnit checks restored content in templates and committed output. Playwright builds the production site and tests both languages, experience cards, contact links, images, responsive layout, and theme preferences on desktop and mobile Chromium.
 
-### Create New Post
-```bash
-mix kalyna.gen.post "Post Title"
-```
-Creates a new markdown post in `_posts/` with proper frontmatter.
-
 ## Architecture
 
 ### Core Components
 - **Layouts**: Located in `lib/layouts/`
   - `RootLayout` - Base HTML structure with conditional live reload in dev
-  - `PostLayout` - For blog posts (referenced in post frontmatter)
 
 - **Pages**: Located in `lib/pages/`
   - Pages use `Tableau.Page` and Phoenix Components
@@ -61,21 +54,18 @@ Creates a new markdown post in `_posts/` with proper frontmatter.
 
 - **Configuration**:
   - `config/config.exs` - Base configuration for Tableau, Tailwind, and extensions
-  - `config/dev.exs` - Development settings (includes draft posts/pages)
+  - `config/dev.exs` - Development settings (includes unpublished pages)
   - `config/prod.exs` - Production settings
 
 ### Content Structure
-- **Posts**: Markdown files in `_posts/` (published) and `_drafts/` (dev only)
 - **Pages**: Markdown files in `_pages/` (published) and `_wip/` (dev only)
 - **Assets**: CSS in `assets/css/`, output to `docs/css/`
 - **Generated Site**: Output in `docs/` directory
 
 ### Extensions Enabled
 - Page Extension (static pages)
-- Post Extension (blog posts with dates)
 - Data Extension
 - Sitemap Extension
-- RSS Extension (titled "kalyna")
 
 ### Styling
 - Tailwind CSS CLI version is pinned in `config/config.exs` under `config :tailwind, version: ...`
@@ -87,4 +77,3 @@ Creates a new markdown post in `_posts/` with proper frontmatter.
 ### Development Features
 - File watching for `.ex`, `.md`, and asset files
 - Live reload injected only in development
-- Future posts visible in dev but not production

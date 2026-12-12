@@ -11,8 +11,4 @@ defmodule Kalyna.CrawlerMetadataTest do
     assert sitemap =~ "<loc>https://www.kalyna.se/</loc>"
     assert sitemap =~ "<loc>https://www.kalyna.se/en/</loc>"
   end
-
-  test "the empty placeholder RSS feed is not published" do
-    refute File.exists?(Path.expand("../docs/feed.xml", __DIR__))
-  end
 end

@@ -33,7 +33,7 @@ Open [localhost:4999](http://localhost:4999/) for a live-reloading preview.
 | English translations | [`lib/translations.ex`](lib/translations.ex) |
 | Page templates and styles | [`lib/pages/`](lib/pages/) and [`assets/css/site.css`](assets/css/site.css) |
 
-Use `_drafts/` for unpublished posts and `_wip/` for unpublished pages. If you
+Use `_pages/` for published pages and `_wip/` for unpublished pages. If you
 replace an original image, run [`python3 scripts/optimize-images.py`](scripts/optimize-images.py)
 with ImageMagick 7 installed to regenerate the WebP assets. See the
 [company logo notes](notes/company-logos.md) for logo sources.

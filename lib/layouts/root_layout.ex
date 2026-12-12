@@ -41,7 +41,7 @@ defmodule Kalyna.RootLayout do
         swedish_url: URI.merge(base_url, "/") |> URI.to_string(),
         english_url: URI.merge(base_url, "/en/") |> URI.to_string(),
         structured_data:
-          Jason.encode!(%{
+          JSON.encode!(%{
             "@context" => "https://schema.org",
             "@graph" => [
               %{

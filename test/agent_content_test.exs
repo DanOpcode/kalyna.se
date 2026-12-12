@@ -79,7 +79,7 @@ defmodule Kalyna.AgentContentTest do
       @root
       |> Path.join("docs/.well-known/agent-skills/index.json")
       |> File.read!()
-      |> Jason.decode!()
+      |> JSON.decode!()
 
     assert index["$schema"] == "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
     assert [skill] = index["skills"]

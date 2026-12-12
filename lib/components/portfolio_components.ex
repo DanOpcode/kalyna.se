@@ -136,7 +136,7 @@ defmodule Kalyna.PortfolioComponents do
       <p class="print-masthead print-contact">
         <a href={value(:email_url)}>{copy(@lang, :email_address)}</a>
         <span>{copy(@lang, :phone_number)}</span>
-        <a href={if @lang == "en", do: "https://kalyna.se/en/", else: "https://kalyna.se/"}>kalyna.se</a>
+        <a href={if @lang == "en", do: "https://www.kalyna.se/en/", else: "https://www.kalyna.se/"}>kalyna.se</a>
       </p>
       <div class="hero-actions flex flex-col sm:flex-row gap-4 justify-center">
         <a

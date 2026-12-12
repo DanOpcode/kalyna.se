@@ -23,7 +23,7 @@ defmodule Kalyna.PortfolioContent do
     leadership_example_fragment: "#company-11",
     about_heading: "Om Daniel Jonsson",
     about_background:
-      "Jag är en systemutvecklare med 11+ års erfarenhet av mjukvaruutveckling professionellt inom flera programmeringsspråk. Framförallt har jag arbetat med C#/.NET, men har även gedigen erfarenhet av JavaScript, C++, Python, Swift, HTML och CSS. Jag började programmera som nioåring och har en civilingenjörsexamen i informationsteknik från Chalmers tekniska högskola. Plattformarna som jag har arbetat professionellt med är Windows, Linux, webben, iOS och inbyggda system.",
+      "Jag är en systemutvecklare med %{years}+ års erfarenhet av mjukvaruutveckling professionellt inom flera programmeringsspråk. Framförallt har jag arbetat med C#/.NET, men har även gedigen erfarenhet av JavaScript, C++, Python, Swift, HTML och CSS. Jag började programmera som nioåring och har en civilingenjörsexamen i informationsteknik från Chalmers tekniska högskola. Plattformarna som jag har arbetat professionellt med är Windows, Linux, webben, iOS och inbyggda system.",
     about_approach:
       "Jag har ett analytiskt sinne, är duktig på att lösa komplexa uppgifter och är snabbt produktiv i nya system. Jag är en människokännare, en bra lagspelare och duktig på att lyssna på mina kunder och kollegor.",
     projects_heading: "Ett av mina projekt",
@@ -308,6 +308,12 @@ defmodule Kalyna.PortfolioContent do
   def sections, do: @sections
 
   def value(key), do: Map.fetch!(@copy, key)
+
+  def copy(lang, :about_background = key) do
+    lang
+    |> Kalyna.Translations.t(value(key))
+    |> String.replace("%{years}", Integer.to_string(Kalyna.Career.years_of_experience()))
+  end
 
   def copy(lang, key), do: Kalyna.Translations.t(lang, value(key))
 end

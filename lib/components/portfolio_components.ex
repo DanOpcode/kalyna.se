@@ -101,6 +101,7 @@ defmodule Kalyna.PortfolioComponents do
           width="111"
           height="112"
           loading="lazy"
+          decoding="async"
           class="dark:invert"
         />
       </footer>
@@ -116,6 +117,7 @@ defmodule Kalyna.PortfolioComponents do
       <div class="flex items-center justify-center mb-8">
         <img
           src={value(:logo_src)}
+          decoding="async"
           srcset="/images/logo.webp 64w, /images/logo-128.webp 128w, /images/logo-192.webp 192w"
           sizes="64px"
           width="64"
@@ -202,8 +204,8 @@ defmodule Kalyna.PortfolioComponents do
             <img
               src={value(:portrait_one_src)}
               fetchpriority="high"
-              srcset="/images/profile1.webp 192w, /images/profile1-384.webp 384w, /images/profile1-576.webp 576w"
-              sizes="192px"
+              srcset={value(:portrait_one_srcset)}
+              sizes={value(:portrait_one_sizes)}
               width="192"
               height="192"
               alt={copy(@lang, :portrait_alt)}
@@ -287,6 +289,7 @@ defmodule Kalyna.PortfolioComponents do
             width="1200"
             height="630"
             loading="lazy"
+            decoding="async"
             alt={copy(@lang, :daily_diff_image_alt)}
             class="w-full h-auto"
           />
@@ -422,6 +425,7 @@ defmodule Kalyna.PortfolioComponents do
               width="192"
               height="192"
               loading="lazy"
+              decoding="async"
               alt={copy(@lang, :portrait_alt)}
               class="w-48 h-48 rounded-full mx-auto object-cover shadow-lg mb-6"
             />
@@ -486,6 +490,7 @@ defmodule Kalyna.PortfolioComponents do
               width="838"
               height="158"
               loading="lazy"
+              decoding="async"
               alt=""
               class="max-w-full max-h-full object-contain dark:brightness-0 dark:invert"
             />
@@ -818,6 +823,7 @@ defmodule Kalyna.PortfolioComponents do
               width="248"
               height="248"
               loading="lazy"
+              decoding="async"
               alt={copy(@lang, :kalyna_image_alt)}
               class="w-48 h-48 lg:w-62 lg:h-62 rounded-full mx-auto object-cover shadow-lg border-4 border-white/20 dark:border-white/30"
             />

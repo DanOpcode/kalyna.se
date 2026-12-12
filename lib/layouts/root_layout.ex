@@ -2,6 +2,7 @@ defmodule Kalyna.RootLayout do
   use Tableau.Layout
   use Phoenix.Component
 
+  import Kalyna.PortfolioContent, only: [value: 1]
   import Kalyna.Translations, only: [t: 2]
 
   # Keep theme selection before first paint without a blocking network request.
@@ -132,6 +133,15 @@ defmodule Kalyna.RootLayout do
         </script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+        <link
+          :if={@translated_homepage}
+          rel="preload"
+          as="image"
+          type="image/webp"
+          imagesrcset={value(:portrait_one_srcset)}
+          imagesizes={value(:portrait_one_sizes)}
+          fetchpriority="high"
+        />
         <title>{@title}</title>
         <link rel="canonical" href={@canonical_url} />
         <link :if={@translated_homepage} rel="alternate" type="text/markdown" href={@markdown_url} />

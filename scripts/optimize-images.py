@@ -35,7 +35,7 @@ for source in sorted(sources):
         targets = []
         for size in (192, 384, 576):
             suffix = "" if size == 192 else f"-{size}"
-            target = source.with_name(f"{source.stem}{suffix}.webp")
+            target = images / f"{source.stem}{suffix}.webp"
             targets.append((target, ["-resize", f"{size}x{size}>"]))
     elif source.stem == "logo":
         # Generate each density directly from the full-resolution original.

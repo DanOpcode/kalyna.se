@@ -13,6 +13,29 @@ defmodule Kalyna.PerformanceTest do
     end
   end
 
+  test "every published image is referenced by generated HTML" do
+    docs = Path.expand("../docs", __DIR__)
+
+    references =
+      Path.wildcard(Path.join(docs, "**/*.html"))
+      |> Enum.flat_map(fn page ->
+        ~r{/images/[^\s"'<>(),?#]+}
+        |> Regex.scan(File.read!(page))
+        |> List.flatten()
+      end)
+      |> MapSet.new()
+
+    unused =
+      Path.wildcard(Path.join(docs, "images/**/*"))
+      |> Enum.filter(&File.regular?/1)
+      |> Enum.reject(&MapSet.member?(references, "/" <> Path.relative_to(&1, docs)))
+      |> Enum.map(fn path ->
+        "#{Path.relative_to(path, docs)} (#{File.stat!(path).size} bytes)"
+      end)
+
+    assert unused == [], "Unreferenced published images:\n#{Enum.join(unused, "\n")}"
+  end
+
   test "company logos use original SVGs or WebP raster fallbacks" do
     raster_names = ~w(altero aqc avarn bitaddict idagree labgruppen)
 

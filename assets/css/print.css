@@ -146,8 +146,8 @@
   .portfolio :is(#contact, .print-community) .grid > div > div:first-child { display: none; }
   .portfolio :is(#contact, .print-community) a { display: inline-block; padding: 0; }
   .portfolio .print-company :is(.max-w-2xl, .p-8) { max-width: none; padding: 0; }
-  .portfolio .print-company .space-y-4 { margin-bottom: 2mm; }
-  .portfolio .print-company :is(.space-y-4, .space-y-3) > div {
+  .portfolio .print-company dl { margin-bottom: 2mm; }
+  .portfolio .print-company dl > div {
     justify-content: flex-start;
     gap: 3mm;
     margin-block: 0;

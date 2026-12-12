@@ -74,7 +74,12 @@ defmodule Kalyna.PortfolioMarkdown do
     [
       {:image, {:literal, company.logo.alt}, company.logo.src},
       {:heading, 3, title},
-      {:paragraph, [{:literal, company.summary}]}
+      {:paragraph,
+       [
+         {:literal, company.summary},
+         " • #{company.start_year}–",
+         {:literal, company.end_year || "pågående"}
+       ]}
     ] ++
       if(company.description, do: [{:paragraph, [{:literal, company.description}]}], else: []) ++
       Enum.flat_map(company.projects, &project/1)

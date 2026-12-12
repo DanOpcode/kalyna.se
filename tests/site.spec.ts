@@ -78,6 +78,20 @@ for (const language of ['sv', 'en']) {
     await expect(page.getByRole('link', { name: 'Carmenta', exact: true })).toHaveAttribute('href', 'https://carmenta.com/');
     await expect(page.getByText('2024–2026', { exact: false })).toBeVisible();
     await expect(page.getByText('2022–2025', { exact: false })).toBeVisible();
+    const currentPeriod = page.locator('#company-1 time');
+    await expect(currentPeriod).toHaveCount(1);
+    await expect(currentPeriod).toHaveAttribute('datetime', '2026');
+    await expect(currentPeriod.locator('..')).toContainText(language === 'en' ? '2026–present' : '2026–pågående');
+    const completedPeriod = page.locator('#company-3 time');
+    await expect(completedPeriod).toHaveCount(2);
+    await expect(completedPeriod.first()).toHaveAttribute('datetime', '2024');
+    await expect(completedPeriod.last()).toHaveAttribute('datetime', '2026');
+
+    const infoRows = page.locator('.print-company dl > div:has(> dt + dd)');
+    await expect(infoRows).toHaveCount(6);
+    await expect(infoRows.first()).toHaveCSS('justify-content', 'space-between');
+    await expect(infoRows.first().locator('dd')).toHaveText('Kalyna Solutions AB');
+    await expect(infoRows.nth(1).locator('dd a')).toBeVisible();
     const portraits = page.locator('img[src^="/images/profile"]');
     await expect(portraits).toHaveCount(2);
     for (const [index, portrait] of (await portraits.all()).entries()) {
@@ -262,7 +276,7 @@ for (const language of ['sv', 'en']) {
       for (const link of await inlineLinks.all()) {
         await expect(link).toHaveCSS('text-decoration-line', 'underline');
       }
-      const greenText = page.locator('span').filter({
+      const greenText = page.locator('.print-company dd').filter({
         hasText: /^\s*(Godkänd för F-skatt|Approved for Swedish F-tax)\s*$/,
       }).or(page.locator('a[href^="tel:"]'));
       await expect(greenText).toHaveCount(2);

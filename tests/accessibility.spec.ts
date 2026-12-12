@@ -21,6 +21,14 @@ for (const lang of ['sv', 'en']) {
     await expect(page.locator('details[open]')).toHaveCount(0);
     await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
     await expect(page.locator('.print-contact')).toBeVisible();
+    await expect(page.locator('#company-1 time')).toBeVisible();
+    const companyInfoRows = page.locator('.print-company dl > div');
+    await expect(companyInfoRows).toHaveCount(6);
+    for (const row of await companyInfoRows.all()) {
+      await expect(row.locator('dt')).toBeVisible();
+      await expect(row.locator('dd')).toBeVisible();
+      await expect(row).toHaveCSS('justify-content', /^(flex|flow)-start$/);
+    }
     await expect(page.locator('.settings-row')).toBeHidden();
     for (const summary of await page.locator('summary').all()) await expect(summary).toBeHidden();
     for (const panel of await page.locator('.company-content').all()) await expect(panel).toBeVisible();

@@ -859,39 +859,41 @@ defmodule Kalyna.PortfolioComponents do
         </h2>
         <div class="max-w-2xl mx-auto">
           <div class="bg-white dark:bg-slate-800 p-8 rounded-lg shadow-lg">
-            <div class="space-y-4 text-slate-600 dark:text-slate-200 mb-8">
+            <dl class="space-y-4 text-slate-600 dark:text-slate-200 mb-8">
               <div class="flex justify-between">
-                <span class="font-medium">{copy(@lang, :legal_name_label)}</span>
-                <span>{copy(@lang, :company_name)}</span>
+                <dt class="font-medium">{copy(@lang, :legal_name_label)}</dt>
+                <dd>{copy(@lang, :company_name)}</dd>
               </div>
               <div class="flex justify-between">
-                <span class="font-medium">{copy(@lang, :registration_label)}</span>
-                <a
-                  href={value(:company_registration_url)}
-                  class="text-blue-600 underline dark:text-blue-300"
-                >
-                  {copy(@lang, :company_registration)}
-                </a>
+                <dt class="font-medium">{copy(@lang, :registration_label)}</dt>
+                <dd>
+                  <a
+                    href={value(:company_registration_url)}
+                    class="text-blue-600 underline dark:text-blue-300"
+                  >
+                    {copy(@lang, :company_registration)}
+                  </a>
+                </dd>
               </div>
               <div class="flex justify-between">
-                <span class="font-medium">{copy(@lang, :vat_label)}</span>
-                <span>{copy(@lang, :company_vat)}</span>
+                <dt class="font-medium">{copy(@lang, :vat_label)}</dt>
+                <dd>{copy(@lang, :company_vat)}</dd>
               </div>
               <div class="flex justify-between">
-                <span class="font-medium">{copy(@lang, :location_label)}</span>
-                <span>{copy(@lang, :company_location)}</span>
+                <dt class="font-medium">{copy(@lang, :location_label)}</dt>
+                <dd>{copy(@lang, :company_location)}</dd>
               </div>
               <div class="flex justify-between">
-                <span class="font-medium">{copy(@lang, :registered_office_label)}</span>
-                <span>{copy(@lang, :registered_office)}</span>
+                <dt class="font-medium">{copy(@lang, :registered_office_label)}</dt>
+                <dd>{copy(@lang, :registered_office)}</dd>
               </div>
               <div class="flex justify-between">
-                <span class="font-medium">{copy(@lang, :tax_label)}</span>
-                <span class="text-green-700 dark:text-green-400 font-medium">
+                <dt class="font-medium">{copy(@lang, :tax_label)}</dt>
+                <dd class="text-green-700 dark:text-green-400 font-medium">
                   {copy(@lang, :company_tax_status)}
-                </span>
+                </dd>
               </div>
-            </div>
+            </dl>
 
             <div class="pt-6 border-t border-slate-200 dark:border-slate-600">
               <h3 class="font-semibold text-slate-900 dark:text-white mb-4 text-center">

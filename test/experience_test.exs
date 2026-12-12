@@ -18,6 +18,11 @@ defmodule Kalyna.ExperienceTest do
             File.read!(Path.expand("../docs/#{relative}", __DIR__))
         end
 
+      dates = Regex.scan(~r/<time datetime="([0-9]{4})">([0-9]{4})<\/time>/, html)
+      assert length(dates) == 26
+      assert Enum.all?(dates, fn [_, datetime, text] -> datetime == text end)
+
+      html = Regex.replace(~r/<\/?time\b[^>]*>/, html, "")
       cards = Regex.split(~r/<div\s+id="company-\d+"/, html) |> tl()
       assert length(cards) == 14
       imy = Enum.at(cards, 2)

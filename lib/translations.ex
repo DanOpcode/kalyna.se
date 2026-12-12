@@ -7,11 +7,10 @@ defmodule Kalyna.Translations do
     "AI-agenter i utvecklingen" => "AI agents in development",
     "I det arbetet använder jag också AI-agenter för avgränsade uppgifter, till exempel att kartlägga beroenden, ta fram en prototyp eller skriva tester. Jag bedömer resultatet utifrån hur det passar in i systemet och vad kollegorna behöver kunna förstå och ändra senare." =>
       "I also use AI agents for clearly scoped tasks, such as mapping dependencies, building a prototype or writing tests. I review the results based on how they fit into the system and what colleagues will need to understand and change later.",
-    "Konsult • Anställd • 2021–2021" => "Consultant • Full-time • 2021–2021",
+    "Konsult • Anställd" => "Consultant • Full-time",
     "AQC Sweden AB logga" => "AQC Sweden AB logo",
     "Jag var anställd av AQC under en del av mitt uppdrag hos CELLINK." =>
       "AQC employed me for part of my assignment at CELLINK.",
-    "Konsult • Anställd • 2016–2020" => "Consultant • Full-time • 2016–2020",
     "Bit Addict logga" => "Bit Addict logo",
     "Bit Addict är ett konsultbolag inom mjukvaruutveckling." =>
       "Bit Addict is a software development consultancy.",
@@ -49,7 +48,8 @@ defmodule Kalyna.Translations do
     "Tema" => "Theme",
     "Ljust" => "Light",
     "Mörkt" => "Dark",
-    "DevOps • Konsultuppdrag • 2026–pågående" => "DevOps • Consulting assignment • 2026–present",
+    "pågående" => "present",
+    "DevOps • Konsultuppdrag" => "DevOps • Consulting assignment",
     "Jag arbetar med DevOps på Windows och Linux, där jag arbetar med pipelines, kontinuerlig integration (CI) och containrar med Docker och Podman. Jag arbetar också med fullstackutveckling i C# och .NET med tyngdpunkt på backend." =>
       "I work on DevOps across Windows and Linux, working with pipelines, continuous integration (CI), and containers using Docker and Podman. I also work on full-stack development in C# and .NET with a focus on the backend.",
     "Mina arbetsuppgifter omfattar driftsättning på plats hos kunder, integrationstester och utveckling av webbaserad administration och installationsprogram. Jag arbetar även med containerhantering, installation och loggning." =>
@@ -108,8 +108,7 @@ defmodule Kalyna.Translations do
     "Jag drev förbättringar i utvecklingsprocesserna genom att optimera Azure DevOps-arbetsflöden och bidra med viktiga tekniska beslut. Min roll innefattade även programmering i C# och .NET, deltagande i kodgranskningar och dialog med folk ur verksamheten." =>
       "I improved development processes by optimising Azure DevOps workflows and contributing to technical decisions. My role also involved programming in C# and .NET, reviewing code and working with business stakeholders.",
     "Tekniker" => "Technologies",
-    "Lead-utvecklare • Konsultuppdrag • 2023–pågående" =>
-      "Lead developer • Consulting assignment • 2023–present",
+    "Lead-utvecklare • Konsultuppdrag" => "Lead developer • Consulting assignment",
     "Senior utvecklare i ett tvärfunktionellt team med 6 st kollegor, varav 2 st är programmerare. Tillsammans utvecklar vi ett webbaserat ärendehanteringssystem där både externa användare och handläggare kan logga in." =>
       "Senior developer in a cross-functional team of six colleagues, including two programmers. Together we develop a web-based case management system for external users and case officers.",
     "Jag bidrar till projektet genom att arbeta nära koden, vara med i de beslut som tas gällande implementationen, och stötta mina programmerarkollegor. Jag deltar även tillsammans med teamets arkitekt i möten med andra parter gällande integration med de andra parternas system." =>
@@ -118,19 +117,18 @@ defmodule Kalyna.Translations do
       "Develop a solution that consolidates data into a data warehouse.",
     "Jag arbetade tillsammans med en projektledare i ett projekt där vi tog fram en lösning som automatiskt sammanställer data från databastabeller och Excel-filer till ett datalager. Detta resulterade i att kunden bland annat kan dra större affärsnytta från sin data. Jag jobbade självständigt med mycket kontakt med slutanvändarna för att ta emot feedback och iterativt implementera förbättringar." =>
       "Working with a project manager, I developed a solution that automatically consolidates database tables and Excel files into a data warehouse, helping the customer gain more business value from their data. I worked independently, staying in close contact with end users to gather feedback and deliver iterative improvements.",
-    "Systemutvecklare • Medgrundare • 2024–2024" => "Software developer • Co-founder • 2024–2024",
+    "Systemutvecklare • Medgrundare" => "Software developer • Co-founder",
     "Som medgrundare i ett startup-företag, utvecklade jag en prototyp av en tjänst för att skapa kvitton för secondhand-köp." =>
       "As co-founder of a startup, I developed a prototype service for creating receipts for second-hand purchases.",
     "Jag byggde en webbtjänst från grunden och satte upp både produktionsmiljön och kontinuerlig driftsättning dit. Jag arbetade tillsammans med företagets andra grundare, implementerade funktioner enligt deras önskemål och feedback, samt utvecklade en integration med en tredjepartstjänst för att signera PDF-filer." =>
       "I built a web service from scratch and set up its production environment and continuous deployment. Working with the other founders, I implemented features based on their requests and feedback, and integrated a third-party service for signing PDF files.",
-    "Systemutvecklare, scrum-master • Anställd • 2021–2022" =>
-      "Software developer, scrum master • Employee • 2021–2022",
+    "Systemutvecklare, scrum-master • Anställd" => "Software developer, scrum master • Employee",
     "Vidareutveckling av integration mellan back office- och börshandelssystem, samt av system som används internt av mäklare för hantering av kunders värdepappersportföljer, i ett team med totalt 4-5 st utvecklare." =>
       "Developed integrations between back-office and trading systems, as well as internal applications used by brokers to manage customers' securities portfolios, in a team of four to five developers.",
     "Daniel var både systemutvecklare och scrum master, och representerade teamet i Scrum of Scrums- och arkitekturmöten. Han hjälpte till med att leverera teamets system under ett back office-systembyte på ett lyckat sätt. Daniel vidareutvecklade därefter teamets applikationer och mikrotjänster. Förutom nya funktioner, migrerade han teamets kodbaser från .NET Core 3.1 till .NET 6, och införde körning av enhetstester och automatisk uppdatering av databaserna i CI/CD-pipeline:n. Han hjälpte ofta till med kodgranskning, skriva release notes och deploya nya versioner av mikrotjänsterna. Han löste också ofta akuta problem som användarna stötte på. Både Daniels teamledare och chef uppskattade hur han alltid tog för sig bland arbetsuppgifterna och gärna var inne i alla delar." =>
       "Daniel worked as both software developer and scrum master, representing the team at Scrum of Scrums and architecture meetings. He helped successfully deliver the team's systems during a back-office system replacement, then continued developing their applications and microservices. Alongside new features, he migrated codebases from .NET Core 3.1 to .NET 6 and added unit tests and automatic database updates to the CI/CD pipeline. He regularly reviewed code, wrote release notes, deployed microservices and resolved urgent user issues. His team leader and manager valued his initiative and willingness to work across all parts of the systems.",
-    "Teamledare, systemutvecklare • Konsultuppdrag • 2019–2021" =>
-      "Team leader, software developer • Consulting assignment • 2019–2021",
+    "Teamledare, systemutvecklare • Konsultuppdrag" =>
+      "Team leader, software developer • Consulting assignment",
     "Teamledare för 6 st kollegor som arbetade med utveckling i WPF, AWS och Flutter. Daniels team utvecklade det grafiska gränssnittet till deras då kommande produkt CELLCYTE X, som är ett mikroskop som forskare kan schemalägga till att ta foton av cellprover." =>
       "Led six colleagues developing in WPF, AWS and Flutter. The team built the graphical interface for the upcoming CELLCYTE X microscope, which researchers can schedule to photograph cell samples.",
     "I rollen arbetade Daniel tillsammans med produktägaren med att bryta ner förfrågningar på nya funktioner till tekniska krav. Han gjorde grövre tidsestimat, förberedde arbete genom att designa grafiska gränssnitt och undanröjde hinder för teamet. Han stöttade sina kollegor, planerade och delade ut arbetsuppgifter, samt testade och kodgranskade vad de gjort. Daniel ansvarade för nya releaser av mjukvaran. Han samarbetade med teamledaren för embedded-systemet och de designade tillsammans API:er för systemen. Daniel reproducerade och lokaliserade även buggar från testarna. Han gjorde också viss utveckling själv. Vidare så hade han kontakt med säljare och installatörer för att ge teknisk support och ta emot feedback." =>
@@ -145,21 +143,18 @@ defmodule Kalyna.Translations do
       "Developed the embedded system for the upcoming CELLCYTE X microscope with two colleagues. The microscope allows researchers to schedule photographs of cell samples.",
     "Daniel arbetade med det inbyggda systemet som körde Linux (ARM) och var byggt med Yocto. Han vidareutvecklade en C++17-applikation där den mesta av logiken fanns. Bland annat implementerade han persistering av experimentdata i en SQLite-databas med stöd för automatiska uppdateringar av databasschemat. Daniel arbetade även med funktionalitet som var implementerad i Python-skript. Samt arbetade han med kalibrering av hårdvaran och gjorde ändringar i dess 3D-skrivarmjukvara som var skriven i C och baserad på Marlin Firmware. I teamet arbetade de testdrivet med krav på hög nivå av kodtäckning av enhetstester." =>
       "Daniel worked on an embedded Linux (ARM) system built with Yocto, extending the C++17 application that contained most of its logic. He implemented storage of experiment data in SQLite with automatic database schema updates. He also worked on Python scripts, hardware calibration and changes to the microscope's 3D printer software, written in C and based on Marlin Firmware. The team used test-driven development with high unit-test coverage requirements.",
-    "Väktare • Behovsanställd • 2020–2021" => "Security guard • On-call employee • 2020–2021",
+    "Väktare • Behovsanställd" => "Security guard • On-call employee",
     "Avarn Security erbjuder bevakning, larmtjänster och säkerhetsteknik." =>
       "Avarn Security provides guarding, alarm services, and security technology.",
     "Lab Gruppen utvecklar professionella effektförstärkare för turnéer och fasta ljudinstallationer." =>
       "Lab Gruppen develops professional power amplifiers for touring and fixed sound installations.",
     "Behovsanställd som väktare. Planerarna på Avarn kunde ringa och erbjuda mig pass när de var i behov av personal, vilket innebar att mina uppgifter kunde skilja sig från ett pass till ett annat. Som exempel så har jag jobbat natt utanför ambulansinfarten till akuten på ett sjukhus, jobbat natt på ett utomhusbad och på en byggarbetsplats, jobbat kvällspass i shoppingcentrum, och vaktat utanför ett förvar under dagtid." =>
       "Worked as an on-call security guard. Avarn's planners offered shifts when staff were needed, so the duties varied. Assignments included night shifts outside a hospital's emergency ambulance entrance, at an outdoor swimming pool and on a construction site, evening shifts in shopping centres, and daytime guarding outside a detention centre.",
-    "Systemutvecklare • Konsultuppdrag • 2020–2020" =>
-      "Software developer • Consulting assignment • 2020–2020",
+    "Systemutvecklare • Konsultuppdrag" => "Software developer • Consulting assignment",
     "Daniel och 2 st kollegor hjälpte kunden med att porta en mjukvarulösning för ett inbyggt system utvecklad i C och assembler till att fungera på en annan hårdvaruplattform med en annan DSP (signalprocessor)." =>
       "Daniel and two colleagues helped port an embedded software solution written in C and assembly to another hardware platform with a different digital signal processor (DSP).",
     "Daniel utvecklade möjligheten att kunna föra över konfigurationsdata från Linux (ARM-processorkärna) till DSP:ns processorkärna, vilket gjorde det möjligt att styra saker som ljudvolym och equalizer-inställningar." =>
       "Daniel implemented configuration data transfer from Linux on the ARM processor core to the DSP core, enabling control of settings such as volume and equalisation.",
-    "Lead-utvecklare • Konsultuppdrag • 2017–2019" =>
-      "Lead developer • Consulting assignment • 2017–2019",
     "iOS-app" => "iOS app",
     "Utveckla en iPad-app för demonstration av kliniska instrument för endovaskulär kirurgi. Till en början var Daniel ensam iOS-utvecklare i projektet, och i 2 st uppföljningsprojekt var han lead-utvecklare för 2 st kollegor." =>
       "Developed an iPad app demonstrating clinical instruments for endovascular surgery. Daniel was initially the sole iOS developer and became lead developer for two colleagues in two follow-up projects.",
@@ -170,8 +165,8 @@ defmodule Kalyna.Translations do
       "Daniel led two developers in planning and implementing a new version of a web application where doctors could launch exercises in a surgical simulator and review previous results. The new version added advanced metrics collection, benchmark comparisons, multiple languages and configurable simulator exercises.",
     "Daniel deltog i hela kedjan, från krav till implementation. I början av projektet formulerade Daniel arbetspaket och tidsestimat, ritade GUI-mockups och gjorde ER-diagram över den nya databasmodellen. Kunden var nöjd med planen, och därefter utförde Daniel också en stor del av implementationen tillsammans med sina 2 st kollegor. Han jobbade med både backend och frontend, och hade regelbundet möten med kunden för att ta emot feedback. Kunden var i slutet av projektet väldigt nöjd med resultatet." =>
       "Daniel participated from requirements through implementation. He defined work packages and estimates, drew interface mockups and created entity-relationship diagrams for the new database model. After the customer approved the plan, he implemented a large part of the backend and frontend alongside two colleagues, meeting regularly with the customer for feedback. The customer was very pleased with the result.",
-    "Teamledare, lead-utvecklare, systemutvecklare • Konsultuppdrag • 2016–2020" =>
-      "Team leader, lead developer, software developer • Consulting assignment • 2016–2020",
+    "Teamledare, lead-utvecklare, systemutvecklare • Konsultuppdrag" =>
+      "Team leader, lead developer, software developer • Consulting assignment",
     "Windows-baserat konfigurationsprogram" => "Windows configuration application",
     "Teamledare för 2 st kollegor i ett projekt där Daniel planerade och utförde en omskrivning av ett konfigurationsprogram som användes till att konfigurera övervakningssystem som upptäcker gasläckage ombord på fraktfartyg." =>
       "Led two colleagues in planning and rewriting a configuration application for monitoring systems that detect gas leaks aboard cargo ships.",
@@ -187,7 +182,7 @@ defmodule Kalyna.Translations do
       "Solely responsible for maintaining and developing Consilium's Aras Innovator installation, a PLM system documenting components, documents, change history and software for fire and gas safety products.",
     "Arbetet var på både frontend- och backend-nivå, och Daniel utvecklade nya funktioner relaterade till presentation av data, export av data och behörighetsnivåer. Daniel utförde också uppdateringar av Aras Innovator till nya versioner." =>
       "Daniel worked on both frontend and backend, adding features for data presentation, exports and permissions. He also upgraded Aras Innovator to new versions.",
-    "Systemutvecklare • Anställd • 2015–2016" => "Software developer • Employee • 2015–2016",
+    "Systemutvecklare • Anställd" => "Software developer • Employee",
     "Ensamt ansvarig för att porta en avancerad Excel-arbetsbok med cirka 30 länkade arbetsblad till Python. Arbetsboken uppskattade belastningen på företagets servrar givet en mobiloperatörs trafiklast, vilket användes för att skapa underlag till offerter till dem." =>
       "Solely responsible for porting an advanced Excel workbook with around 30 linked worksheets to Python. The workbook estimated server load based on a mobile operator's traffic, providing input for customer quotations.",
     "Daniel jobbade självständigt med portningsarbetet. Samtidigt implementerade han mer avancerad modellering som inte var möjlig att implementera i Excel. Han byggde även ett grafiskt webbaserat gränssnitt." =>
@@ -278,9 +273,6 @@ defmodule Kalyna.Translations do
       "Wikipedia article about the song Oh, the Red Viburnum in the Meadow.",
     "En grupp personer som sjunger sången 'Ой у лузі червона калина'." =>
       "A group singing Oh, the Red Viburnum in the Meadow.",
-    "DevOps • Konsultuppdrag • 2024–2026" => "DevOps • Consulting assignment • 2024–2026",
-    "Systemutvecklare • Konsultuppdrag • 2022–2025" =>
-      "Software developer • Consulting assignment • 2022–2025",
     "Utvecklare hos Integritetsskyddsmyndigheten (IMY), där jag arbetade med DevOps-pipelines, applikationsinfrastruktur och releasehantering. I ett tvärfunktionellt team byggde vi diverse applikationer tillsammans." =>
       "Developer at the Swedish Authority for Privacy Protection (IMY), working on DevOps pipelines, application infrastructure and release management. We built a variety of applications in a cross-functional team.",
     "REST API:er" => "REST APIs"

@@ -25,6 +25,8 @@ defmodule Kalyna.ExperienceComponents do
             name={company.name}
             url={company.url}
             summary={company.summary}
+            start_year={company.start_year}
+            end_year={company.end_year}
             logo={company.logo}
             description={company.description}
             projects={company.projects}
@@ -40,6 +42,8 @@ defmodule Kalyna.ExperienceComponents do
   attr(:name, :string, required: true)
   attr(:url, :string, default: nil)
   attr(:summary, :string, required: true)
+  attr(:start_year, :string, required: true)
+  attr(:end_year, :string, required: true)
   attr(:logo, :map, required: true)
   attr(:description, :string, default: nil)
   attr(:projects, :list, default: [])
@@ -74,7 +78,12 @@ defmodule Kalyna.ExperienceComponents do
             {t(@lang, @name)}
           <% end %>
         </h3>
-        <p class="text-slate-600 dark:text-slate-200">{t(@lang, @summary)}</p>
+        <p class="text-slate-600 dark:text-slate-200">
+          {t(@lang, @summary)} • <time datetime={@start_year}>{@start_year}</time>–<time
+            :if={@end_year}
+            datetime={@end_year}
+          >{@end_year}</time>{unless @end_year, do: t(@lang, "pågående")}
+        </p>
       </div>
       <details class="experience-details group" name="experience">
         <summary class="w-full bg-slate-50 dark:bg-slate-600 hover:bg-slate-100 dark:hover:bg-slate-500 text-slate-700 dark:text-white py-3 px-4 rounded-lg flex items-center justify-center gap-2 cursor-pointer">

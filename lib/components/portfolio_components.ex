@@ -499,7 +499,6 @@ defmodule Kalyna.PortfolioComponents do
             </p>
             <a
               href={value(:kvadrat_profile_url)}
-              target="_blank"
               class="bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 px-6 py-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium inline-block"
             >
               {copy(@lang, :kvadrat_profile_label)}
@@ -652,7 +651,6 @@ defmodule Kalyna.PortfolioComponents do
             </h3>
             <a
               href={value(:linkedin_url)}
-              target="_blank"
               class="text-blue-600 dark:text-blue-300 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
             >
               {copy(@lang, :linkedin_label)}
@@ -743,7 +741,6 @@ defmodule Kalyna.PortfolioComponents do
             </p>
             <a
               href={value(:youtube_url)}
-              target="_blank"
               class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors font-medium inline-block"
             >
               {copy(@lang, :youtube_label)}

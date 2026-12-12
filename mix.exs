@@ -37,6 +37,7 @@ defmodule Kalyna.MixProject do
     [
       build: [
         "tableau.build",
+        "kalyna.security_txt",
         "tailwind default --minify",
         "kalyna.inline_css"
       ]

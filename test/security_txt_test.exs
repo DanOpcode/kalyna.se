@@ -9,8 +9,18 @@ defmodule Kalyna.SecurityTxtTest do
     {:ok, content: File.read!(@published)}
   end
 
-  test "published file matches the source include" do
-    assert File.read!(@source) == File.read!(@published)
+  test "published file preserves the static fields from the source", %{content: content} do
+    assert Regex.replace(~r/^Expires: .*\n/m, content, "") == File.read!(@source)
+  end
+
+  test "build expiry advances with the UTC build date" do
+    template = File.read!(@source)
+
+    assert Mix.Tasks.Kalyna.SecurityTxt.with_expiry(template, ~D[2026-12-31]) ==
+             template <> "Expires: 2027-06-29T00:00:00Z\n"
+
+    assert Mix.Tasks.Kalyna.SecurityTxt.with_expiry(template, ~D[2027-01-01]) ==
+             template <> "Expires: 2027-06-30T00:00:00Z\n"
   end
 
   test "published file has the required RFC 9116 fields", %{content: content} do

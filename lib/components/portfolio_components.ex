@@ -27,7 +27,7 @@ defmodule Kalyna.PortfolioComponents do
             aria-current={if @lang == "sv", do: "page"}
             class="underline whitespace-nowrap"
           >
-            🇸🇪 Svenska
+            <span aria-hidden="true">🇸🇪</span> Svenska
           </a>
           <a
             href="/en/"
@@ -36,7 +36,7 @@ defmodule Kalyna.PortfolioComponents do
             aria-current={if @lang == "en", do: "page"}
             class="underline whitespace-nowrap"
           >
-            🇬🇧 English
+            <span aria-hidden="true">🇬🇧</span> English
           </a>
         </nav>
         <!-- Theme preference -->

@@ -109,7 +109,7 @@ for (const language of ['sv', 'en']) {
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     }
-    await page.getByRole('link', { name: language === 'en' ? '🇸🇪 Svenska' : '🇬🇧 English' }).click();
+    await page.getByRole('link', { name: language === 'en' ? 'Svenska' : 'English' }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', language === 'en' ? 'sv' : 'en');
     expect(errors).toEqual([]);
   });
@@ -165,7 +165,7 @@ test('theme follows the system and remembers explicit choices across languages',
   await select.selectOption('light');
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(html).not.toHaveClass('dark');
-  await page.getByRole('link', { name: '🇬🇧 English' }).click();
+  await page.getByRole('link', { name: 'English' }).click();
   await expect(select).toHaveValue('light');
   await select.selectOption('system');
   await expect(html).toHaveClass('dark');
@@ -318,17 +318,17 @@ test('keeps the Swedish homepage free of language prompts for English browsers',
 
 test('remembers English across visits and respects a later switch back', async ({ page, context }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: '🇬🇧 English' }).click();
+  await page.getByRole('link', { name: 'English' }).click();
   await expect(page).toHaveURL('/en/');
   const nextVisit = await context.newPage();
   await nextVisit.goto('/?ref=test#contact');
   await expect(nextVisit).toHaveURL('/en/?ref=test#contact');
-  await nextVisit.getByRole('link', { name: '🇸🇪 Svenska' }).click();
+  await nextVisit.getByRole('link', { name: 'Svenska' }).click();
   await expect(nextVisit).toHaveURL('/');
   await nextVisit.reload();
   await expect(nextVisit).toHaveURL('/');
 
-  await nextVisit.getByRole('link', { name: '🇬🇧 English' }).click();
+  await nextVisit.getByRole('link', { name: 'English' }).click();
   await expect(nextVisit).toHaveURL('/en/');
   await nextVisit.goto('/');
   await expect(nextVisit).toHaveURL('/en/');

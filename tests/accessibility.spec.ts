@@ -39,6 +39,9 @@ for (const lang of ['sv', 'en']) {
     await page.goto(lang === 'en' ? '/en/' : '/');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.getByRole('main')).toHaveCount(1);
+    const languageNavigation = page.getByRole('navigation', { name: 'Language / Språk' });
+    await expect(languageNavigation.locator('a[hreflang="sv"]')).toHaveAccessibleName('Svenska');
+    await expect(languageNavigation.locator('a[hreflang="en"]')).toHaveAccessibleName('English');
     const ids = await page.locator('[id]').evaluateAll(els => els.map(el => el.id));
     expect(new Set(ids).size).toBe(ids.length);
     for (const href of await page.locator('a[href^="#"]').evaluateAll(els => els.map(el => el.getAttribute('href')!.slice(1)))) expect(ids).toContain(href);

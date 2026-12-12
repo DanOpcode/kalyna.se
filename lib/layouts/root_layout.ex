@@ -128,6 +128,7 @@ defmodule Kalyna.RootLayout do
     <html lang={@lang}>
       <head>
         <meta charset="utf-8" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
         <script>
           <%= Phoenix.HTML.raw(@theme_script) %>
         </script>
@@ -147,6 +148,8 @@ defmodule Kalyna.RootLayout do
         <link :if={@translated_homepage} rel="alternate" type="text/markdown" href={@markdown_url} />
         <link rel="describedby" type="text/plain" href="/llms.txt" />
         <meta name="description" content={@description} />
+        <meta name="robots" content="max-image-preview:large" />
+        <meta name="author" content="Daniel Jonsson" />
 
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Kalyna Solutions AB" />

@@ -9,6 +9,7 @@ defmodule Kalyna.Translations do
     tagline:
       "Jag är Daniel Jonsson, systemutvecklare och konsult genom Kalyna Solutions AB i Stockholm. Jag hjälper företag med fullstack-utveckling, DevOps och teknisk teamledning, på plats i Stockholmsområdet eller på distans.",
     contact_heading: "Kontakta mig",
+    vcard_download: "Ladda ner kontaktkort (vCard)",
     leadership_heading: "Vem håller ihop det tekniska?",
     leadership_problem:
       "I ett litet produktteam är det ofta samma personer som ska bygga nästa version, stötta kollegorna och fatta beslut om hur systemet ska utvecklas. När nästa leverans tar all tid blir de större teknikfrågorna lätt liggande. Under tiden behöver teamet bygga vidare på beslut som ännu inte är fattade.",
@@ -264,6 +265,7 @@ defmodule Kalyna.Translations do
     tagline:
       "I am Daniel Jonsson, a software developer and consultant through Kalyna Solutions AB in Stockholm. I help companies with full-stack development, DevOps and technical team leadership, on site in the Stockholm area or remotely.",
     contact_heading: "Contact me",
+    vcard_download: "Download contact card (vCard)",
     leadership_heading: "Who keeps the technical work on track?",
     leadership_problem:
       "In a small product team, the same people often build the next release, support their teammates and decide how the system should evolve. When the next release takes up all their time, bigger technical questions can get put off. Meanwhile, the team has to keep building before those decisions are settled.",

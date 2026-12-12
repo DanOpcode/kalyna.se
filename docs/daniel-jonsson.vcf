@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Jonsson;Daniel;;;
+FN:Daniel Jonsson
+ORG:Kalyna Solutions AB
+TEL;TYPE=WORK,VOICE:+46707329868
+EMAIL;TYPE=INTERNET,WORK:daniel@kalyna.se
+URL:https://www.kalyna.se
+END:VCARD

@@ -1,5 +1,5 @@
 defmodule Kalyna.AgentContentExtension do
-  @moduledoc "Publish Markdown and static discovery resources during Tableau builds."
+  @moduledoc "Publish Markdown, contact downloads and static discovery resources during Tableau builds."
   use Tableau.Extension, key: :agent_content
 
   alias Kalyna.PortfolioContent
@@ -13,6 +13,11 @@ defmodule Kalyna.AgentContentExtension do
       File.mkdir_p!(Path.dirname(target))
       File.write!(target, Kalyna.PortfolioMarkdown.render(lang, config.url))
     end
+
+    File.write!(
+      Path.join(output, String.trim_leading(PortfolioContent.value(:vcard_path), "/")),
+      Kalyna.VCard.render(config.url)
+    )
 
     File.touch!(Path.join(output, ".nojekyll"))
     File.write!(Path.join(output, "llms.txt"), content_index(config.url))

@@ -6,16 +6,16 @@ defmodule Kalyna.ExperienceComponents do
   attr(:lang, :string, required: true)
 
   def experience(assigns) do
-    assigns = assign(assigns, :companies, Kalyna.Experience.companies())
+    assigns = assign(assigns, :companies, Kalyna.Experience.companies(assigns.lang))
 
     ~H"""
     <section id="experience" class="px-6 py-16">
       <div class="max-w-7xl mx-auto">
         <h2 class="text-4xl font-bold text-slate-900 dark:text-white mb-8 text-center">
-          {t(@lang, "Professionell erfarenhet")}
+          {t(@lang, :experience_heading)}
         </h2>
         <p class="text-slate-600 dark:text-slate-200 text-center mb-12 max-w-2xl mx-auto">
-          {t(@lang, "Företag jag arbetat med.")}
+          {t(@lang, :experience_intro)}
         </p>
         <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
           <.experience_card
@@ -73,23 +73,23 @@ defmodule Kalyna.ExperienceComponents do
       <div class="text-center mb-4">
         <h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-2">
           <%= if @url do %>
-            <a href={t(@lang, @url)} class="underline">{t(@lang, @name)}</a>
+            <a href={@url} class="underline">{@name}</a>
           <% else %>
-            {t(@lang, @name)}
+            {@name}
           <% end %>
         </h3>
         <p class="text-slate-600 dark:text-slate-200">
-          {t(@lang, @summary)} • <time datetime={@start_year}>{@start_year}</time>–<time
+          {@summary} • <time datetime={@start_year}>{@start_year}</time>–<time
             :if={@end_year}
             datetime={@end_year}
-          >{@end_year}</time>{unless @end_year, do: t(@lang, "pågående")}
+          >{@end_year}</time>{unless @end_year, do: t(@lang, :experience_present)}
         </p>
       </div>
       <details class="experience-details group" name="experience">
         <summary class="w-full bg-slate-50 dark:bg-slate-600 hover:bg-slate-100 dark:hover:bg-slate-500 text-slate-700 dark:text-white py-3 px-4 rounded-lg flex items-center justify-center gap-2 cursor-pointer">
-          <span class="group-open:hidden">{t(@lang, "Visa mer")}</span>
-          <span class="hidden group-open:inline">{t(@lang, "Visa mindre")}</span>
-          <span class="sr-only"> — {t(@lang, @name)}</span>
+          <span class="group-open:hidden">{t(@lang, :experience_show_more)}</span>
+          <span class="hidden group-open:inline">{t(@lang, :experience_show_less)}</span>
+          <span class="sr-only"> — {@name}</span>
           <span class="expand-icon" aria-hidden="true">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -104,7 +104,7 @@ defmodule Kalyna.ExperienceComponents do
         <div id={"content-#{@id}"} class="company-content">
           <div class="pt-4 border-t border-slate-200 mt-4 space-y-6">
             <p :if={@description} class="text-slate-600 dark:text-slate-200 text-sm">
-              {t(@lang, @description)}
+              {@description}
             </p>
             <div :if={@projects != []} class="space-y-6">
               <.experience_project :for={project <- @projects} lang={@lang} project={project} />
@@ -124,24 +124,24 @@ defmodule Kalyna.ExperienceComponents do
 
     ~H"""
     <h4 :if={@project.title} class="font-semibold text-slate-900 dark:text-white mb-3">
-      {t(@lang, @project.title)}
+      {@project.title}
     </h4>
     <div :if={@project.assignment}>
-      <.experience_heading tag={@heading_tag} lang={@lang} title="Uppdrag" />
-      <p class="text-slate-600 dark:text-slate-200 text-sm">{t(@lang, @project.assignment)}</p>
+      <.experience_heading tag={@heading_tag} lang={@lang} title={:experience_assignment} />
+      <p class="text-slate-600 dark:text-slate-200 text-sm">{@project.assignment}</p>
     </div>
     <div :if={@project.benefit}>
-      <.experience_heading tag={@heading_tag} lang={@lang} title="Nytta" />
-      <p class="text-slate-600 dark:text-slate-200 text-sm">{t(@lang, @project.benefit)}</p>
+      <.experience_heading tag={@heading_tag} lang={@lang} title={:experience_contribution} />
+      <p class="text-slate-600 dark:text-slate-200 text-sm">{@project.benefit}</p>
     </div>
     <div :if={@project.technologies != []}>
-      <.experience_heading tag={@heading_tag} lang={@lang} title="Tekniker" />
+      <.experience_heading tag={@heading_tag} lang={@lang} title={:experience_technologies} />
       <div class="flex flex-wrap gap-2">
         <span
           :for={technology <- @project.technologies}
           class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs"
         >
-          {t(@lang, technology)}
+          {technology}
         </span>
       </div>
     </div>
@@ -150,7 +150,7 @@ defmodule Kalyna.ExperienceComponents do
 
   attr(:tag, :string, required: true)
   attr(:lang, :string, required: true)
-  attr(:title, :string, required: true)
+  attr(:title, :atom, required: true)
 
   defp experience_heading(assigns) do
     ~H"""

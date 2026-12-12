@@ -33,7 +33,7 @@ defmodule Kalyna.RootLayout do
         title: title,
         description:
           assigns.page[:description] ||
-            t(lang, "Egenkonsult i Stockholm som erbjuder fullstack-utveckling."),
+            t(lang, :site_description),
         canonical_url: URI.merge(base_url, permalink) |> URI.to_string(),
         social_image_url: URI.merge(base_url, "/images/social-card.png") |> URI.to_string(),
         locale: if(lang == "en", do: "en_GB", else: "sv_SE"),
@@ -151,12 +151,7 @@ defmodule Kalyna.RootLayout do
         <meta property="og:image:height" content="630" />
         <meta
           property="og:image:alt"
-          content={
-            t(
-              @lang,
-              "Kalyna Solutions AB: fullstack-utveckling i Stockholm, med kalynabär och kretsbanor över stadens silhuett."
-            )
-          }
+          content={t(@lang, :social_image_alt)}
         />
 
         <meta name="twitter:card" content="summary_large_image" />
@@ -166,12 +161,7 @@ defmodule Kalyna.RootLayout do
         <meta name="twitter:image" content={@social_image_url} />
         <meta
           name="twitter:image:alt"
-          content={
-            t(
-              @lang,
-              "Kalyna Solutions AB: fullstack-utveckling i Stockholm, med kalynabär och kretsbanor över stadens silhuett."
-            )
-          }
+          content={t(@lang, :social_image_alt)}
         />
         <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
@@ -193,7 +183,7 @@ defmodule Kalyna.RootLayout do
       </head>
 
       <body>
-        <a class="skip-link" href="#main">{t(@lang, "Hoppa till innehållet")}</a>
+        <a class="skip-link" href="#main">{t(@lang, :skip_to_content)}</a>
         <main id="main" tabindex="-1">
           {render(@inner_content)}
         </main>

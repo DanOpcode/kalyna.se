@@ -42,7 +42,9 @@ defmodule Kalyna.PortfolioMarkdown do
   defp fragment(key, context) when is_atom(key),
     do: context.lang |> PortfolioContent.copy(key) |> escape()
 
-  defp fragment({:literal, text}, context), do: context.lang |> t(text) |> escape()
+  defp fragment({:translation, key}, context), do: context.lang |> t(key) |> escape()
+
+  defp fragment({:literal, text}, _context), do: escape(text)
 
   defp fragment({:link, url, content}, context),
     do: "[#{inline(content, context)}](<#{url(url, context)}>)"
@@ -61,15 +63,15 @@ defmodule Kalyna.PortfolioMarkdown do
 
   defp experience(lang) do
     [
-      {:heading, 2, [{:literal, "Professionell erfarenhet"}]},
-      {:paragraph, [{:literal, "Företag jag arbetat med."}]}
-      | Enum.flat_map(Kalyna.Experience.companies(), &company(&1, lang))
+      {:heading, 2, [{:translation, :experience_heading}]},
+      {:paragraph, [{:translation, :experience_intro}]}
+      | Enum.flat_map(Kalyna.Experience.companies(lang), &company/1)
     ]
   end
 
-  defp company(company, lang) do
+  defp company(company) do
     title = [{:literal, company.name}]
-    title = if company.url, do: [{:link, t(lang, company.url), title}], else: title
+    title = if company.url, do: [{:link, company.url, title}], else: title
 
     [
       {:image, {:literal, company.logo.alt}, company.logo.src},
@@ -78,7 +80,10 @@ defmodule Kalyna.PortfolioMarkdown do
        [
          {:literal, company.summary},
          " • #{company.start_year}–",
-         {:literal, company.end_year || "pågående"}
+         if(company.end_year,
+           do: {:literal, company.end_year},
+           else: {:translation, :experience_present}
+         )
        ]}
     ] ++
       if(company.description, do: [{:paragraph, [{:literal, company.description}]}], else: []) ++
@@ -90,9 +95,12 @@ defmodule Kalyna.PortfolioMarkdown do
     title = if project.title, do: [{:heading, 4, [{:literal, project.title}]}], else: []
 
     fields =
-      for {label, value} <- [{"Uppdrag", project.assignment}, {"Nytta", project.benefit}],
+      for {label, value} <- [
+            {:experience_assignment, project.assignment},
+            {:experience_contribution, project.benefit}
+          ],
           value,
-          block <- [{:heading, level, [{:literal, label}]}, {:paragraph, [{:literal, value}]}],
+          block <- [{:heading, level, [{:translation, label}]}, {:paragraph, [{:literal, value}]}],
           do: block
 
     technologies =
@@ -100,7 +108,7 @@ defmodule Kalyna.PortfolioMarkdown do
         []
       else
         [
-          {:heading, level, [{:literal, "Tekniker"}]},
+          {:heading, level, [{:translation, :experience_technologies}]},
           {:paragraph, Enum.intersperse(Enum.map(project.technologies, &{:literal, &1}), ", ")}
         ]
       end

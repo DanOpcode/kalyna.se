@@ -77,8 +77,10 @@ test('more contrast strengthens screen boundaries, links and keyboard focus', as
     await expect(page.locator('html')).toHaveCSS('color-scheme', colorScheme);
     for (const control of [card, summary, page.locator('#theme-preference')]) {
       await expect(control).toHaveCSS('border-top-width', '2px');
-      const foreground = await control.evaluate(el => getComputedStyle(el).color);
-      await expect(control).toHaveCSS('border-top-color', foreground);
+      await expect.poll(() => control.evaluate(el => {
+        const { borderTopColor, color } = getComputedStyle(el);
+        return borderTopColor === color;
+      })).toBe(true);
     }
     await expect(link).toHaveCSS('text-decoration-line', 'underline');
     await expect(link).toHaveCSS('text-decoration-thickness', '2.24px');

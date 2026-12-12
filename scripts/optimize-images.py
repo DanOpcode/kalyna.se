@@ -1,4 +1,4 @@
-"""Regenerate homepage WebP assets with the dev-machine supplied ImageMagick.
+"""Regenerate homepage WebP assets and optimized PNGs with ImageMagick.
 
 Run with python3 from any directory; only Python's standard library is needed.
 Original images are retained as the editable source assets.
@@ -14,6 +14,18 @@ if magick is None:
     raise SystemExit("ImageMagick 7 (magick) is required; dev-machine supplies it.")
 
 original_total = optimized_total = 0
+for filename, colors in (("social-card.png", 192), ("favicon-512x512.png", 256)):
+    source = ROOT / "assets/image-sources" / filename
+    target = images / filename
+    # Reduce the palette with dithering disabled to keep the PNGs compact.
+    run([magick, str(source), "-strip", "+dither", "-colors", str(colors),
+         "-define", "png:compression-level=9", str(target)], check=True)
+    before = source.stat().st_size
+    after = target.stat().st_size
+    original_total += before
+    optimized_total += after
+    print(f"{filename}: {before:,} -> {after:,} bytes")
+
 sources = (list(images.iterdir()) + list((ROOT / "assets/logo-sources").glob("*"))
            + list((ROOT / "assets/image-sources").glob("*")))
 for source in sorted(sources):

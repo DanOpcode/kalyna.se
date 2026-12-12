@@ -35,7 +35,8 @@ Open [localhost:4999](http://localhost:4999/) for a live-reloading preview.
 
 Use `_pages/` for published pages and `_wip/` for unpublished pages. If you
 replace an original image, run [`python3 scripts/optimize-images.py`](scripts/optimize-images.py)
-with ImageMagick 7 installed to regenerate the WebP assets. See the
+with ImageMagick 7 installed to regenerate the WebP assets and optimized PNGs.
+The original social card and 512px favicon are in `assets/image-sources/`. See the
 [company logo notes](notes/company-logos.md) for logo sources.
 
 ## Test and publish

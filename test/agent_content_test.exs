@@ -21,7 +21,24 @@ defmodule Kalyna.AgentContentTest do
     english = File.read!(Path.join(output, "en/index.md"))
     assert english =~ "## One of my projects\n\n### Daily Diff"
     assert english =~ "https://example.test/en/#contact"
-    assert File.read!(Path.join(output, "llms.txt")) =~ "https://example.test/en/index.md"
+    index = File.read!(Path.join(output, "llms.txt"))
+    assert index =~ "[Swedish (Svenska)](https://example.test/index.md)"
+    assert index =~ "[English](https://example.test/en/index.md)"
+
+    for fact <- [
+          "Daniel Jonsson's software development consultancy in Stockholm, Sweden",
+          "Full-stack software development",
+          "DevOps",
+          "Technical team leadership",
+          "mailto:daniel@kalyna.se",
+          "tel:+46707329868",
+          "https://linkedin.com/in/DanOpcode",
+          "https://t.me/DanOpcode",
+          "https://anlita.kvadrat.se/daniel-jonsson"
+        ] do
+      assert index =~ fact
+    end
+
     assert File.exists?(Path.join(output, ".well-known/agent-skills/index.json"))
     assert File.exists?(Path.join(output, ".nojekyll"))
   end

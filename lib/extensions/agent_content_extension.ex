@@ -2,6 +2,8 @@ defmodule Kalyna.AgentContentExtension do
   @moduledoc "Publish Markdown and static discovery resources during Tableau builds."
   use Tableau.Extension, key: :agent_content
 
+  alias Kalyna.PortfolioContent
+
   @impl true
   def post_write(%{site: %{config: config}} = token) do
     output = config.out_dir
@@ -22,12 +24,26 @@ defmodule Kalyna.AgentContentExtension do
     """
     # Kalyna Solutions AB
 
-    > Daniel Jonsson's software development consultancy in Stockholm, Sweden.
+    > Kalyna Solutions AB is Daniel Jonsson's software development consultancy in Stockholm, Sweden. Daniel works with product teams on site in the Stockholm area and remotely.
 
-    ## Portfolio
+    ## Services
 
-    - [Svenska](#{URI.merge(base_url, "/index.md")}): Erfarenhet, expertis och kontaktuppgifter.
+    - Full-stack software development, including C#/.NET, web applications and backend systems.
+    - DevOps, including testing and deployment.
+    - Technical team leadership and software architecture, including technical decisions, planning and hands-on implementation.
+
+    ## Portfolio languages
+
+    - [Swedish (Svenska)](#{URI.merge(base_url, "/index.md")}): Erfarenhet, expertis och kontaktuppgifter.
     - [English](#{URI.merge(base_url, "/en/index.md")}): Experience, expertise and contact details.
+
+    ## Contact Daniel Jonsson
+
+    - [Email #{PortfolioContent.value(:email_address)}](#{PortfolioContent.value(:email_url)})
+    - [Call #{PortfolioContent.value(:phone_number)}](#{PortfolioContent.value(:phone_url)})
+    - [LinkedIn](#{PortfolioContent.value(:linkedin_url)})
+    - [Telegram](#{PortfolioContent.value(:telegram_url)})
+    - [Kvadrat consultant profile](#{PortfolioContent.value(:kvadrat_profile_url)})
     """
   end
 

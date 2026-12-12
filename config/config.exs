@@ -26,7 +26,10 @@ config :tableau, :config,
 config :tableau, Tableau.PageExtension, enabled: true
 config :tableau, Tableau.PostExtension, enabled: true
 config :tableau, Tableau.DataExtension, enabled: true
-config :tableau, Tableau.SitemapExtension, enabled: true
+config :tableau, Tableau.SitemapExtension, enabled: false
+
+# Update when the shared Swedish and English portfolio content changes.
+config :tableau, Kalyna.SitemapExtension, enabled: true, portfolio_lastmod: ~D[2026-12-12]
 config :tableau, Kalyna.AgentContentExtension, enabled: true
 
 # Enable a feed when the site publishes posts.

@@ -23,7 +23,7 @@ Server runs at http://localhost:4999 with live reload enabled.
 ```bash
 MIX_ENV=prod mix build
 ```
-This runs the `build` alias which executes `tableau.build` and `tailwind default --minify`.
+This runs the `build` alias which runs Tableau, minifies and inlines Tailwind CSS, and fingerprints published images.
 
 GitHub Pages publishes committed `docs/` files from `main`; it does not run the Elixir build. After source or asset changes, run the production build and include the generated `docs/` changes in the PR.
 

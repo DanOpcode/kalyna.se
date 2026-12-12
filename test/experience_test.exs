@@ -36,7 +36,12 @@ defmodule Kalyna.ExperienceTest do
 
       carmenta = hd(cards)
       assert carmenta =~ "https://carmenta.com/"
-      assert carmenta =~ "/images/company_logo_carmenta.svg"
+
+      case unquote(source) do
+        :template -> assert carmenta =~ "/images/company_logo_carmenta.svg"
+        :published -> assert carmenta =~ ~r|/images/company_logo_carmenta-[0-9a-f]{16}\.svg|
+      end
+
       assert carmenta =~ if(lang == "en", do: "2026–present", else: "2026–pågående")
       assert carmenta =~ if(lang == "en", do: "Show more", else: "Visa mer")
       assert carmenta =~ "content-company-1"

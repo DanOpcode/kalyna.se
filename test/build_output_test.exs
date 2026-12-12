@@ -9,31 +9,41 @@ defmodule Kalyna.PerformanceTest do
       assert css =~ "tailwindcss"
       refute File.exists?(Path.expand("../docs/css/site.css", __DIR__))
       refute html =~ ~s(rel="stylesheet")
-      assert html =~ ~r/src="\/images\/profile1.webp"[^>]*fetchpriority="high"/
+      assert html =~ ~r/src="\/images\/profile1-[0-9a-f]{16}\.webp"[^>]*fetchpriority="high"/
     end
   end
 
-  test "every published image is referenced by generated HTML" do
+  test "published image references match content fingerprints and cover every asset" do
     docs = Path.expand("../docs", __DIR__)
+    source_dir = Path.expand("../extra", __DIR__)
 
     references =
-      Path.wildcard(Path.join(docs, "**/*.html"))
-      |> Enum.flat_map(fn page ->
-        ~r{/images/[^\s"'<>(),?#]+}
-        |> Regex.scan(File.read!(page))
-        |> List.flatten()
-      end)
-      |> MapSet.new()
+      for page <- Path.wildcard(Path.join(docs, "**/*.{html,md}")),
+          [url] <- Regex.scan(~r|/images/[\w./-]+\.[a-z]+(?![\w./-])|, File.read!(page)),
+          into: MapSet.new(),
+          do: url
 
-    unused =
-      Path.wildcard(Path.join(docs, "images/**/*"))
-      |> Enum.filter(&File.regular?/1)
-      |> Enum.reject(&MapSet.member?(references, "/" <> Path.relative_to(&1, docs)))
-      |> Enum.map(fn path ->
-        "#{Path.relative_to(path, docs)} (#{File.stat!(path).size} bytes)"
-      end)
+    expected =
+      for source <- Path.wildcard(Path.join(source_dir, "images/**/*")),
+          File.regular?(source),
+          into: MapSet.new() do
+        original = Path.relative_to(source, source_dir)
+        extension = Path.extname(original)
+        bytes = File.read!(source)
+        digest = :crypto.hash(:sha256, bytes) |> Base.encode16(case: :lower)
+        published = Path.rootname(original) <> "-" <> String.slice(digest, 0, 16) <> extension
+        assert File.read!(Path.join(docs, published)) == bytes
+        "/" <> published
+      end
 
-    assert unused == [], "Unreferenced published images:\n#{Enum.join(unused, "\n")}"
+    published =
+      for path <- Path.wildcard(Path.join(docs, "images/**/*")),
+          File.regular?(path),
+          into: MapSet.new(),
+          do: "/" <> Path.relative_to(path, docs)
+
+    assert references == expected
+    assert published == expected
   end
 
   test "company logos use original SVGs or WebP raster fallbacks" do
@@ -41,7 +51,7 @@ defmodule Kalyna.PerformanceTest do
 
     for relative <- ["index.html", "en/index.html"] do
       html = File.read!(Path.expand("../docs/#{relative}", __DIR__))
-      sources = Regex.scan(~r/src="(\/images\/company_logo_([^".]+)\.[^"]+)"/, html)
+      sources = Regex.scan(~r/src="(\/images\/company_logo_([^".]+)-[0-9a-f]{16}\.[^"]+)"/, html)
       assert length(sources) == 14
 
       for [_, source, name] <- sources do

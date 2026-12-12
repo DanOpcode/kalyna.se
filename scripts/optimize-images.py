@@ -1,7 +1,8 @@
 """Regenerate homepage WebP assets and optimized PNGs with ImageMagick.
 
 Run with python3 from any directory; only Python's standard library is needed.
-Original images are retained as the editable source assets.
+Original images are retained as the editable source assets. Keep the output
+names stable in extra/images; the production build fingerprints published files.
 """
 from pathlib import Path
 from shutil import which
@@ -17,8 +18,9 @@ original_total = optimized_total = 0
 for filename, colors in (("social-card.png", 192), ("favicon-512x512.png", 256)):
     source = ROOT / "assets/image-sources" / filename
     target = images / filename
-    # Reduce the palette with dithering disabled to keep the PNGs compact.
+    # Reduce the palette and omit timestamps so identical pixels can keep the same URL.
     run([magick, str(source), "-strip", "+dither", "-colors", str(colors),
+         "-define", "png:exclude-chunks=date,time",
          "-define", "png:compression-level=9", str(target)], check=True)
     before = source.stat().st_size
     after = target.stat().st_size

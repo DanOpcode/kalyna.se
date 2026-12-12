@@ -1,4 +1,4 @@
-![Kalyna Solutions AB logo](<https://www.kalyna.se/images/logo.webp>)
+![Kalyna Solutions AB logo](<https://www.kalyna.se/images/logo-5a4ff5a67d2e2a1c.webp>)
 
 # Kalyna Solutions AB
 
@@ -20,7 +20,7 @@ I designed the architecture for a configuration tool, led discussions with the c
 
 [Read about the Consilium assignment](<https://www.kalyna.se/en/#company-11>)
 
-![Daniel Jonsson](<https://www.kalyna.se/images/profile1.webp>)
+![Daniel Jonsson](<https://www.kalyna.se/images/profile1-5fd89eac0c840af2.webp>)
 
 ## About Daniel Jonsson
 
@@ -58,13 +58,13 @@ Hacker News, Lobsters and Programming.dev in one daily digest. Built to make it 
 
 [Read the latest news](<https://news.kalyna.se/>)
 
-[![Daily Diff — a synthwave sunset above a glowing cyan grid.](<https://www.kalyna.se/images/daily-diff.webp>)](<https://news.kalyna.se/>)
+[![Daily Diff — a synthwave sunset above a glowing cyan grid.](<https://www.kalyna.se/images/daily-diff-10b84349f6e98e7e.webp>)](<https://news.kalyna.se/>)
 
 ## Professional experience
 
 Companies I have worked with.
 
-![Carmenta logo](<https://www.kalyna.se/images/company_logo_carmenta.svg>)
+![Carmenta logo](<https://www.kalyna.se/images/company_logo_carmenta-7db718e49acf48e2.svg>)
 
 ### [Carmenta](<https://carmenta.com/>)
 
@@ -84,7 +84,7 @@ My work includes on-site deployment at customer locations, integration testing, 
 
 .NET, C#, Docker, Podman, Linux, Windows, Visual Studio, Ansible, VMware, WSL, SQL, PostgreSQL, GitLab, agile methods (Scrum)
 
-![Re:it logo](<https://www.kalyna.se/images/company_logo_reit.svg>)
+![Re:it logo](<https://www.kalyna.se/images/company_logo_reit-fb01d29258603c47.svg>)
 
 ### [Re:it](<https://reit.se/>)
 
@@ -104,7 +104,7 @@ I contribute through hands-on development, implementation decisions and support 
 
 C#, .NET, ASP.NET, Blazor, Azure, Azure DevOps, Entity Framework, BankID, JWT, SQL Server, SQL Server Management Studio (SSMS), HTTP, REST API, Git, GitHub, GitHub Actions, Windows 11, Visual Studio, Rider, ChatGPT Codex, Claude Code, agentic development, agile methods (Scrum)
 
-![IMY logo](<https://www.kalyna.se/images/company_logo_imy.svg>)
+![IMY logo](<https://www.kalyna.se/images/company_logo_imy-72b78fe54af75369.svg>)
 
 ### [Swedish Authority for Privacy Protection](<https://www.imy.se/en/>)
 
@@ -124,7 +124,7 @@ I improved development processes by optimising Azure DevOps workflows and contri
 
 C#, .NET, Blazor, Azure DevOps, ASP.NET Core, Entity Framework, SQL Server, SQL Server Management Studio (SSMS), REST APIs, Git, ChatGPT, agile methods (Scrum), Visual Studio, Windows 10
 
-![Altero Consulting logo](<https://www.kalyna.se/images/company_logo_altero.webp>)
+![Altero Consulting logo](<https://www.kalyna.se/images/company_logo_altero-c873757d78791618.webp>)
 
 ### [Altero Consulting](<https://alteroconsulting.se/>)
 
@@ -144,7 +144,7 @@ Working with a project manager, I developed a solution that automatically consol
 
 SQL, SQL Server, SQL Server Management Studio (SSMS), SQL Server Integration Services (SSIS), C#, .NET Framework, Python, HTTP, REST API, Git, Windows 10, Windows 11, Windows Server, Visual Studio, Visma, agile methods (Kanban)
 
-![IdAgree logo](<https://www.kalyna.se/images/company_logo_idagree.webp>)
+![IdAgree logo](<https://www.kalyna.se/images/company_logo_idagree-d1372f64301fc4fc.webp>)
 
 ### IdAgree
 
@@ -164,7 +164,7 @@ I built a web service from scratch and set up its production environment and con
 
 C#, .NET, ASP.NET, Blazor, Azure, Azure App Service, Azure SQL Database, Entity Framework, SQL Server, SQL Server Management Studio (SSMS), HTML, CSS, HTTP, REST API, Git, GitHub, GitHub Actions, Rider
 
-![Carnegie Investment Bank logo](<https://www.kalyna.se/images/company_logo_carnegie.svg>)
+![Carnegie Investment Bank logo](<https://www.kalyna.se/images/company_logo_carnegie-3b6e136874ca6d6a.svg>)
 
 ### [Carnegie Investment Bank](<https://www.dnbcarnegie.com/>)
 
@@ -184,7 +184,7 @@ Daniel worked as both software developer and scrum master, representing the team
 
 C#, .NET, ASP.NET, Entity Framework, SQL, SQL Server, SQL Server Management Studio (SSMS), WPF, Telerik UI for WPF, xUnit.net, Azure DevOps, HTML, CSS, JavaScript, Bootstrap, Python, RabbitMQ, JSON, HTTP, REST API, gRPC, FIX, QuickFIX, Git, Windows 10, Windows Server, Visual Studio, microservices, agile methods (SAFe)
 
-![AQC Sweden AB logo](<https://www.kalyna.se/images/company_logo_aqc.webp>)
+![AQC Sweden AB logo](<https://www.kalyna.se/images/company_logo_aqc-6eef78165aa7c18a.webp>)
 
 ### [AQC Sweden AB](<https://www.aqc.se/>)
 
@@ -192,7 +192,7 @@ Consultant • Full-time • 2021–2021
 
 AQC employed me for part of my assignment at CELLINK.
 
-![Cellink logo](<https://www.kalyna.se/images/company_logo_cellink.svg>)
+![Cellink logo](<https://www.kalyna.se/images/company_logo_cellink-76717cfd1f8f4e45.svg>)
 
 ### [Cellink](<https://www.cellink.com/>)
 
@@ -242,7 +242,7 @@ Daniel worked on an embedded Linux (ARM) system built with Yocto, extending the 
 
 C++17, GCC, Google Test (gtest), Yocto, Linux, CMake, Jenkins, MQTT, JSON, HTTP, REST API, SQL, SQLite, Python, C, Marlin Firmware, Jira, Git, Visual Studio Code, agile methods (Kanban)
 
-![AVARN Security logo](<https://www.kalyna.se/images/company_logo_avarn.webp>)
+![AVARN Security logo](<https://www.kalyna.se/images/company_logo_avarn-f61bb1c3513b6c0f.webp>)
 
 ### [Avarn Security](<https://www.avarnsecurity.com/>)
 
@@ -254,7 +254,7 @@ Avarn Security provides guarding, alarm services, and security technology.
 
 Worked as an on-call security guard. Avarn's planners offered shifts when staff were needed, so the duties varied. Assignments included night shifts outside a hospital's emergency ambulance entrance, at an outdoor swimming pool and on a construction site, evening shifts in shopping centres, and daytime guarding outside a detention centre.
 
-![Lab Gruppen logo](<https://www.kalyna.se/images/company_logo_labgruppen.webp>)
+![Lab Gruppen logo](<https://www.kalyna.se/images/company_logo_labgruppen-5a5c2542cd273b6e.webp>)
 
 ### [Lab Gruppen](<https://labgruppen.com/>)
 
@@ -274,7 +274,7 @@ Daniel implemented configuration data transfer from Linux on the ARM processor c
 
 C, Linux, real-time operating systems, Jira, Eclipse, agile methods (Kanban)
 
-![Mentice logo](<https://www.kalyna.se/images/company_logo_mentice.svg>)
+![Mentice logo](<https://www.kalyna.se/images/company_logo_mentice-212ea30e03cb402a.svg>)
 
 ### [Mentice](<https://www.mentice.com/>)
 
@@ -310,7 +310,7 @@ Daniel participated from requirements through implementation. He defined work pa
 
 Python, Django, SQLite, HTML, CSS, JavaScript, jQuery, jQuery UI, JSON, Java, Balsamiq, Windows 10, Visual Studio Code, agile methods (Kanban)
 
-![Consilium Marine & Safety logo](<https://www.kalyna.se/images/company_logo_consilium.svg>)
+![Consilium Marine & Safety logo](<https://www.kalyna.se/images/company_logo_consilium-29e8947668742bd4.svg>)
 
 ### [Consilium Marine & Safety](<https://www.consiliumsafety.com/>)
 
@@ -360,7 +360,7 @@ Daniel worked on both frontend and backend, adding features for data presentatio
 
 C#, .NET Framework, Aras Innovator, HTML, CSS, JavaScript, HTTP, SQL Server, SQL Server Management Studio (SSMS), Jira, Git, Windows 10, Windows Server, Visual Studio, agile methods (Kanban)
 
-![Bit Addict logo](<https://www.kalyna.se/images/company_logo_bitaddict.webp>)
+![Bit Addict logo](<https://www.kalyna.se/images/company_logo_bitaddict-1445b72637c4ef41.webp>)
 
 ### [Bit Addict](<https://bitaddict.se/>)
 
@@ -380,7 +380,7 @@ I conducted feasibility studies and estimated effort for new projects. I designe
 
 C, C#, C++, Java, JavaScript, Python, Swift, Windows, iOS, embedded systems, web development
 
-![Ericsson logo](<https://www.kalyna.se/images/company_logo_ericsson.svg>)
+![Ericsson logo](<https://www.kalyna.se/images/company_logo_ericsson-cead959a926aa0dc.svg>)
 
 ### [Ericsson](<https://www.ericsson.com/>)
 
@@ -414,7 +414,7 @@ I also use AI agents for clearly scoped tasks, such as mapping dependencies, bui
 
 — Quote from a former colleague (translated from Swedish).
 
-![Daniel Jonsson](<https://www.kalyna.se/images/profile2.webp>)
+![Daniel Jonsson](<https://www.kalyna.se/images/profile2-e548878cdccb1883.webp>)
 
 ## Outside work
 
@@ -427,7 +427,7 @@ I’m married and a dad to two daughters. Every year we travel to Ukraine to vis
 - Functional programming (Elixir) and AI-driven development
 - Running, exercise and health
 
-![Kvadrat logo](<https://www.kalyna.se/images/kvadrat-logo.svg>)
+![Kvadrat logo](<https://www.kalyna.se/images/kvadrat-logo-7be20033c39d1ef7.svg>)
 
 ## Part of Kvadrat
 
@@ -488,7 +488,7 @@ Short posts about software development and technology.
 
 [Follow me on Mastodon](<https://mastodon.social/@DanOpcode>)
 
-![Viburnum in bloom](<https://www.kalyna.se/images/kalyna.webp>)
+![Viburnum in bloom](<https://www.kalyna.se/images/kalyna-041c2a97d1bdd595.webp>)
 
 ## About Kalyna
 

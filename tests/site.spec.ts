@@ -1,5 +1,9 @@
 import { test, expect, type Locator } from 'playwright/test';
 
+function imagePath(stem: string, descriptor = '') {
+  return new RegExp(`^/images/${stem}-[0-9a-f]{16}\\.webp${descriptor}$`);
+}
+
 async function expectPortraitResource(portrait: Locator, index: number, density: number) {
   await portrait.scrollIntoViewIfNeeded();
   await expect(portrait).toBeVisible();
@@ -8,7 +12,7 @@ async function expectPortraitResource(portrait: Locator, index: number, density:
     await expect(portrait).toHaveAttribute('fetchpriority', 'high');
     const requests = await portrait.evaluate((image: HTMLImageElement) =>
       performance.getEntriesByType('resource')
-        .filter(entry => /\/images\/profile1(?:-\d+)?\.webp$/.test(entry.name))
+        .filter(entry => /\/images\/profile1(?:-(?:384|576))?-[0-9a-f]{16}\.webp$/.test(entry.name))
         .map(entry => ({
           initiator: (entry as PerformanceResourceTiming).initiatorType,
           selected: entry.name === image.currentSrc,
@@ -26,7 +30,7 @@ async function expectPortraitResource(portrait: Locator, index: number, density:
   });
   const width = Math.min(3, Math.ceil(density)) * 192;
   const suffix = width === 192 ? '' : `-${width}`;
-  expect(new URL(resource.url).pathname).toBe(`/images/profile${index + 1}${suffix}.webp`);
+  expect(new URL(resource.url).pathname).toMatch(imagePath(`profile${index + 1}${suffix}`));
   expect(resource.width).toBe(width);
   expect(resource.height).toBe(width);
   const response = await portrait.page().request.get(resource.url);
@@ -107,9 +111,13 @@ for (const language of ['sv', 'en']) {
     const portraits = page.locator('img[src^="/images/profile"]');
     await expect(portraits).toHaveCount(2);
     for (const [index, portrait] of (await portraits.all()).entries()) {
-      await expect(portrait).toHaveAttribute('src', `/images/profile${index + 1}.webp`);
+      await expect(portrait).toHaveAttribute('src', imagePath(`profile${index + 1}`));
       await expect(portrait).toHaveAttribute('sizes', '192px');
-      await expect(portrait).toHaveAttribute('srcset', `/images/profile${index + 1}.webp 192w, /images/profile${index + 1}-384.webp 384w, /images/profile${index + 1}-576.webp 576w`);
+      const candidates = (await portrait.getAttribute('srcset'))?.split(', ');
+      expect(candidates).toEqual([192, 384, 576].map(width => {
+        const suffix = width === 192 ? '' : `-${width}`;
+        return expect.stringMatching(imagePath(`profile${index + 1}${suffix}`, ` ${width}w`));
+      }));
       await expectPortraitResource(portrait, index, await page.evaluate(() => window.devicePixelRatio));
     }
     const logo = page.locator('#company-1 img');
@@ -212,7 +220,7 @@ test('page styles and saved theme work without external CSS or theme requests', 
   await expect(page.locator('html')).toHaveClass('dark');
   await expect(page.locator('#theme-preference')).toHaveValue('dark');
   await expect(page.getByRole('heading', { name: 'Kalyna Solutions AB', exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)');
-  await expect(page.locator('img[src="/images/profile1.webp"]')).toHaveAttribute('fetchpriority', 'high');
+  await expect(page.locator('img[fetchpriority="high"]')).toHaveAttribute('src', imagePath('profile1'));
   expect(requests).toEqual([]);
 });
 
@@ -249,7 +257,7 @@ for (const density of [1, 1.5, 2, 3]) {
       const page = await context.newPage();
       for (const path of ['/', '/en/']) {
         await page.goto(path);
-        const logo = page.locator('img[src="/images/logo.webp"]');
+        const logo = page.locator('img[src^="/images/logo-"][src$=".webp"]');
         await expect(logo).toBeVisible();
         const resource = await logo.evaluate(async (image: HTMLImageElement) => {
           await image.decode();
@@ -261,7 +269,7 @@ for (const density of [1, 1.5, 2, 3]) {
         });
         const width = density <= 1 ? 64 : density <= 2 ? 128 : 192;
         const suffix = width === 64 ? '' : `-${width}`;
-        expect(new URL(resource.url).pathname).toBe(`/images/logo${suffix}.webp`);
+        expect(new URL(resource.url).pathname).toMatch(imagePath(`logo${suffix}`));
         expect(resource.width).toBe(width);
         expect(resource.width).toBeGreaterThanOrEqual(resource.displayedWidth * density);
         expect(resource.height).toBeGreaterThanOrEqual(resource.displayedHeight * density - 1);

@@ -20,7 +20,10 @@ defmodule Kalyna.StructuredDataTest do
       assert organization["@id"] == "https://www.kalyna.se/#organization"
       assert organization["name"] == "Kalyna Solutions AB"
       assert organization["url"] == "https://www.kalyna.se/"
-      assert organization["logo"] == "https://www.kalyna.se/images/favicon-512x512.png"
+
+      assert organization["logo"] =~
+               ~r|^https://www\.kalyna\.se/images/favicon-512x512-[0-9a-f]{16}\.png$|
+
       assert website["@type"] == "WebSite"
       assert website["publisher"]["@id"] == organization["@id"]
       assert website["inLanguage"] == ["sv", "en"]
@@ -63,7 +66,10 @@ defmodule Kalyna.StructuredDataTest do
 
       assert person["jobTitle"] == role
       assert person["url"] == "https://www.kalyna.se/#about"
-      assert person["image"] == "https://www.kalyna.se/images/profile1-576.webp"
+
+      assert person["image"] =~
+               ~r|^https://www\.kalyna\.se/images/profile1-576-[0-9a-f]{16}\.webp$|
+
       assert person["worksFor"] == %{"@id" => organization["@id"]}
       assert website["about"] == %{"@id" => person["@id"]}
 

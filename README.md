@@ -52,3 +52,16 @@ MIX_ENV=prod mix build
 GitHub Pages serves the committed [`docs/`](docs/) directory from `main`.
 Rebuild after changing site content, templates, or assets, and include the
 generated changes in the same pull request.
+
+The production build adds the first 16 hexadecimal characters of each image’s
+SHA-256 digest to its filename and updates the published references. Keep
+stable image names in templates and in `extra/images/`. A replacement gets a
+new URL when its optimized bytes change. Rebuilding with the same bytes keeps
+the same URL.
+
+GitHub Pages controls the response headers. If the site moves to a host with
+configurable caching, serve fingerprinted images with
+`Cache-Control: public, max-age=31536000, immutable` and configure HTML and
+Markdown to revalidate with `Cache-Control: no-cache`. If deployments can
+overlap with requests for older pages, retain the previous deployment’s assets
+during the rollout.

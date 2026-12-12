@@ -1,10 +1,10 @@
 import { test, expect } from 'playwright/test';
 
 for (const lang of ['sv', 'en']) {
-  test(lang + ': native disclosures without scripts, reflow, spacing and print', async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
+  test(lang + ': native disclosures without scripts, reflow, spacing and print', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4100' + (lang === 'en' ? '/en/' : '/'));
+    await page.goto(lang === 'en' ? '/en/' : '/');
     await page.keyboard.press('Tab');
     await expect(page.locator('.skip-link')).toBeFocused();
     await page.keyboard.press('Enter');

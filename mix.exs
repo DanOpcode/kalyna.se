@@ -38,7 +38,8 @@ defmodule Kalyna.MixProject do
       build: [
         "kalyna.security_txt",
         "tailwind default --minify",
-        "kalyna.inline_css"
+        "kalyna.inline_css",
+        "kalyna.fingerprint_images"
       ]
     ]
   end

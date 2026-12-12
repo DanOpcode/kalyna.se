@@ -26,8 +26,17 @@ defmodule Kalyna.SocialMetadataTest do
       metadata = metadata(html)
       assert html =~ ~s(rel="canonical" href="#{@origin}#{path}")
       assert metadata["og:url"] == "#{@origin}#{path}"
-      assert metadata["og:image"] == @image
-      assert metadata["twitter:image"] == @image
+
+      case unquote(source) do
+        :template ->
+          assert metadata["og:image"] == @image
+
+        :published ->
+          assert metadata["og:image"] =~
+                   ~r|^https://www\.kalyna\.se/images/social-card-[0-9a-f]{16}\.png$|
+      end
+
+      assert metadata["twitter:image"] == metadata["og:image"]
       assert metadata["og:image:type"] == "image/png"
       assert metadata["og:image:width"] == "1200"
       assert metadata["og:image:height"] == "630"
@@ -86,7 +95,9 @@ defmodule Kalyna.SocialMetadataTest do
 
   test "the deployed preview image matches its declared dimensions" do
     source = File.read!(Path.expand("../extra/images/social-card.png", __DIR__))
-    deployed = File.read!(Path.expand("../docs/images/social-card.png", __DIR__))
+    html = File.read!(Path.expand("../docs/index.html", __DIR__))
+    path = URI.parse(metadata(html)["og:image"]).path
+    deployed = File.read!(Path.expand("../docs" <> path, __DIR__))
     assert source == deployed
     assert <<137, 80, 78, 71, 13, 10, 26, 10, _::binary>> = deployed
     assert <<_::binary-size(16), 1200::32, 630::32, _::binary>> = deployed

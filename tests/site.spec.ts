@@ -47,6 +47,8 @@ for (const language of ['sv', 'en']) {
 
     await expect(page.getByRole('heading', { name: 'Kalyna Solutions AB', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'daniel@kalyna.se' })).toHaveAttribute('href', 'mailto:daniel@kalyna.se');
+    await expect(page.locator('.print-contact a').filter({ hasText: /^kalyna\.se$/ }))
+      .toHaveAttribute('href', language === 'en' ? 'https://www.kalyna.se/en/' : 'https://www.kalyna.se/');
     await expect(page.getByRole('link', { name: /Mastodon/ })).toHaveAttribute('rel', 'me');
     if (!isMobile) {
       const cards = page.locator('#contact h3').locator('..');

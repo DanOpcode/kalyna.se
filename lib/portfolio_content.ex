@@ -8,6 +8,9 @@ defmodule Kalyna.PortfolioContent do
     company_name: "Kalyna Solutions AB",
     contact_fragment: "#contact",
     portrait_one_src: "/images/profile1.webp",
+    portrait_one_srcset:
+      "/images/profile1.webp 192w, /images/profile1-384.webp 384w, /images/profile1-576.webp 576w",
+    portrait_one_sizes: "192px",
     fullstack_area: "Fullstack",
     backend_area: "Backend",
     devops_area: "DevOps",

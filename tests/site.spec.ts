@@ -4,6 +4,18 @@ async function expectPortraitResource(portrait: Locator, index: number, density:
   await portrait.scrollIntoViewIfNeeded();
   await expect(portrait).toBeVisible();
   await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  if (index === 0) {
+    await expect(portrait).toHaveAttribute('fetchpriority', 'high');
+    const requests = await portrait.evaluate((image: HTMLImageElement) =>
+      performance.getEntriesByType('resource')
+        .filter(entry => /\/images\/profile1(?:-\d+)?\.webp$/.test(entry.name))
+        .map(entry => ({
+          initiator: (entry as PerformanceResourceTiming).initiatorType,
+          selected: entry.name === image.currentSrc,
+        })),
+    );
+    expect(requests).toEqual([{ initiator: 'link', selected: true }]);
+  }
   const resource = await portrait.evaluate(async (image: HTMLImageElement) => {
     // naturalWidth on a srcset image is density-corrected. Decode the chosen
     // file separately to check its actual pixel dimensions.
@@ -105,6 +117,7 @@ for (const language of ['sv', 'en']) {
     await expect(logo.locator('..')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     await expect(page.locator('body')).toHaveJSProperty('scrollWidth', await page.locator('body').evaluate(el => el.clientWidth));
     const images = page.locator('img');
+    await expect(page.locator('img:not([fetchpriority="high"]):not([decoding="async"])')).toHaveCount(0);
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);

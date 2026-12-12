@@ -61,6 +61,7 @@ defmodule Kalyna.ExperienceComponents do
             width={@logo.width}
             height={@logo.height}
             loading="lazy"
+            decoding="async"
             alt=""
             class={[
               "object-contain",

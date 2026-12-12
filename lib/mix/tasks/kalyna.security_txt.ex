@@ -3,7 +3,7 @@ defmodule Mix.Tasks.Kalyna.SecurityTxt do
 
   @shortdoc "Write security.txt with an expiry based on the UTC build date"
   @path ".well-known/security.txt"
-  @validity_days 180
+  @validity_days 365
 
   @impl Mix.Task
   def run(_args) do

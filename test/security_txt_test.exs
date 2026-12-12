@@ -16,11 +16,11 @@ defmodule Kalyna.SecurityTxtTest do
   test "build expiry advances with the UTC build date" do
     template = File.read!(@source)
 
-    assert Mix.Tasks.Kalyna.SecurityTxt.with_expiry(template, ~D[2026-12-31]) ==
-             template <> "Expires: 2027-06-29T00:00:00Z\n"
+    assert Mix.Tasks.Kalyna.SecurityTxt.with_expiry(template, ~D[2027-12-31]) ==
+             template <> "Expires: 2028-12-30T00:00:00Z\n"
 
-    assert Mix.Tasks.Kalyna.SecurityTxt.with_expiry(template, ~D[2027-01-01]) ==
-             template <> "Expires: 2027-06-30T00:00:00Z\n"
+    assert Mix.Tasks.Kalyna.SecurityTxt.with_expiry(template, ~D[2028-01-01]) ==
+             template <> "Expires: 2028-12-31T00:00:00Z\n"
   end
 
   test "published file has the required RFC 9116 fields", %{content: content} do
@@ -39,6 +39,7 @@ defmodule Kalyna.SecurityTxtTest do
     assert [expires] = parse_fields(content)["expires"]
     assert String.ends_with?(expires, "Z")
     assert {:ok, expires_at, 0} = DateTime.from_iso8601(expires)
+    assert DateTime.to_time(expires_at) == ~T[00:00:00]
 
     seconds_until_expiry = DateTime.diff(expires_at, DateTime.utc_now(), :second)
     assert seconds_until_expiry > 0

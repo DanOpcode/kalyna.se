@@ -18,6 +18,8 @@ defmodule Kalyna.RootLayout do
     lang = Map.get(assigns.page, :lang, "sv")
     permalink = Map.get(assigns.page, :permalink, "/")
     base_url = assigns.site.config.url
+    organization_id = "#{base_url}/#organization"
+    chalmers_id = "#{base_url}/#chalmers-university-of-technology"
 
     title =
       [assigns.page[:title], "Kalyna Solutions AB"]
@@ -46,14 +48,28 @@ defmodule Kalyna.RootLayout do
             "@graph" => [
               %{
                 "@type" => "Organization",
-                "@id" => "#{base_url}/#organization",
+                "@id" => organization_id,
                 "name" => "Kalyna Solutions AB",
                 "url" => "#{base_url}/",
                 "logo" => URI.merge(base_url, "/images/favicon-512x512.png") |> URI.to_string(),
                 "email" => Kalyna.PortfolioContent.value(:email_address),
                 "legalName" => Kalyna.PortfolioContent.value(:company_name),
                 "vatID" => Kalyna.PortfolioContent.value(:company_vat),
-                "telephone" => Kalyna.PortfolioContent.value(:phone_number)
+                "telephone" => Kalyna.PortfolioContent.value(:phone_number),
+                "address" => %{
+                  "@type" => "PostalAddress",
+                  "addressLocality" => "Lidingö",
+                  "addressRegion" => "Stockholm County",
+                  "addressCountry" => "SE"
+                }
+              },
+              %{
+                "@type" => "Service",
+                "@id" => "#{base_url}/#software-development-consulting",
+                "description" => Kalyna.PortfolioContent.copy(lang, :tagline),
+                "serviceType" => Kalyna.PortfolioContent.copy(lang, :fullstack_area),
+                "provider" => %{"@id" => organization_id},
+                "areaServed" => Kalyna.PortfolioContent.copy(lang, :company_location)
               },
               %{
                 "@type" => "WebSite",
@@ -61,7 +77,7 @@ defmodule Kalyna.RootLayout do
                 "name" => "Kalyna Solutions AB",
                 "url" => "#{base_url}/",
                 "inLanguage" => ["sv", "en"],
-                "publisher" => %{"@id" => "#{base_url}/#organization"},
+                "publisher" => %{"@id" => organization_id},
                 "about" => %{"@id" => "#{base_url}/#daniel-jonsson"}
               },
               %{
@@ -72,7 +88,13 @@ defmodule Kalyna.RootLayout do
                 "description" => Kalyna.PortfolioContent.copy(lang, :tagline),
                 "url" => "#{base_url}/#about",
                 "jobTitle" => Kalyna.PortfolioContent.copy(lang, :developer_role),
-                "worksFor" => %{"@id" => "#{base_url}/#organization"},
+                "worksFor" => %{"@id" => organization_id},
+                "knowsAbout" =>
+                  Enum.map(
+                    [:fullstack_area, :backend_area, :devops_area],
+                    &Kalyna.PortfolioContent.copy(lang, &1)
+                  ),
+                "alumniOf" => %{"@id" => chalmers_id},
                 "image" =>
                   URI.merge(base_url, "/images/profile1-576.webp")
                   |> URI.to_string(),
@@ -89,6 +111,11 @@ defmodule Kalyna.RootLayout do
                     ],
                     &Kalyna.PortfolioContent.value/1
                   )
+              },
+              %{
+                "@type" => "CollegeOrUniversity",
+                "@id" => chalmers_id,
+                "name" => "Chalmers University of Technology"
               }
             ]
           })

@@ -23,9 +23,10 @@ defmodule Kalyna.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:tableau, "~> 0.30.0"},
+      {:tableau, "~> 0.31.0"},
       {:tailwind, "~> 0.5.1", runtime: Mix.env() == :dev},
-      {:phoenix_live_view, "~> 1.2.12"}
+      {:phoenix_live_view, "~> 1.2.12"},
+      {:tableau_dev_server, "~> 0.1.0", only: :dev}
 
       # {:dep_from_hexpm, "~> 0.3.0"},
       # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"}

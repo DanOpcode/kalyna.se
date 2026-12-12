@@ -60,6 +60,6 @@ defmodule Kalyna.AgentContentExtension do
       "skills" => skills
     }
 
-    File.write!(Path.join(target, "index.json"), Jason.encode!(index, pretty: true) <> "\n")
+    File.write!(Path.join(target, "index.json"), JSON.encode!(index) <> "\n")
   end
 end

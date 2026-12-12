@@ -5,7 +5,7 @@ defmodule Kalyna.StructuredDataTest do
     for {path, role} <- [{"/", "Systemutvecklare"}, {"/en/", "Software developer"}] do
       html = File.read!(Path.expand("../docs#{path}index.html", __DIR__))
       [_, json] = Regex.run(~r/<script type="application\/ld\+json">(.*?)<\/script>/s, html)
-      data = Jason.decode!(json)
+      data = JSON.decode!(json)
       assert data["@context"] == "https://schema.org"
       graph = Map.new(data["@graph"], &{&1["@type"], &1})
       organization = Map.fetch!(graph, "Organization")

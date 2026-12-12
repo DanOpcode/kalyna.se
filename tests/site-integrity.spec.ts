@@ -40,11 +40,22 @@ for (const [path, lang] of [['/', 'sv'], ['/en/', 'en']]) {
     expect(await page.locator('[onclick], [onchange]').count()).toBe(0);
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort()).toEqual(['https://www.kalyna.se/', 'https://www.kalyna.se/en/']);
+    const lastmod = await page.evaluate(({ sitemap, canonical }) => {
+      const xml = new DOMParser().parseFromString(sitemap, 'application/xml');
+      const entry = [...xml.querySelectorAll('url')].find(url => url.querySelector('loc')?.textContent === canonical);
+      return entry?.querySelector('lastmod')?.textContent;
+    }, { sitemap, canonical });
+    expect(lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(new Date(lastmod!).toISOString().slice(0, 10)).toBe(lastmod);
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toContain('Content-Signal: search=yes, ai-input=yes, ai-train=yes');
     const index = await (await request.get('/llms.txt')).text();
-    expect(index).toContain('https://www.kalyna.se/index.md');
-    expect(index).toContain('https://www.kalyna.se/en/index.md');
+    for (const fact of [
+      'Daniel Jonsson', 'Stockholm', 'Full-stack software development', 'DevOps',
+      'Technical team leadership', '[Swedish (Svenska)](https://www.kalyna.se/index.md)',
+      '[English](https://www.kalyna.se/en/index.md)', 'mailto:daniel@kalyna.se',
+      'tel:+46707329868', 'https://linkedin.com/in/DanOpcode',
+    ]) expect(index).toContain(fact);
   });
 
   test(lang + ': axe accessibility review (provide AXE_SOURCE)', async ({ page }) => {

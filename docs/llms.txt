@@ -1,8 +1,22 @@
 # Kalyna Solutions AB
 
-> Daniel Jonsson's software development consultancy in Stockholm, Sweden.
+> Kalyna Solutions AB is Daniel Jonsson's software development consultancy in Stockholm, Sweden. Daniel works with product teams on site in the Stockholm area and remotely.
 
-## Portfolio
+## Services
 
-- [Svenska](https://www.kalyna.se/index.md): Erfarenhet, expertis och kontaktuppgifter.
+- Full-stack software development, including C#/.NET, web applications and backend systems.
+- DevOps, including testing and deployment.
+- Technical team leadership and software architecture, including technical decisions, planning and hands-on implementation.
+
+## Portfolio languages
+
+- [Swedish (Svenska)](https://www.kalyna.se/index.md): Erfarenhet, expertis och kontaktuppgifter.
 - [English](https://www.kalyna.se/en/index.md): Experience, expertise and contact details.
+
+## Contact Daniel Jonsson
+
+- [Email daniel@kalyna.se](mailto:daniel@kalyna.se)
+- [Call +46 70 732 98 68](tel:+46707329868)
+- [LinkedIn](https://linkedin.com/in/DanOpcode)
+- [Telegram](https://t.me/DanOpcode)
+- [Kvadrat consultant profile](https://anlita.kvadrat.se/daniel-jonsson)

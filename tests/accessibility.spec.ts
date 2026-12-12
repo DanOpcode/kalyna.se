@@ -19,8 +19,9 @@ for (const lang of ['sv', 'en']) {
     await expect(page.locator('body')).toHaveJSProperty('scrollWidth', 320);
     await page.reload();
     await expect(page.locator('details[open]')).toHaveCount(0);
-    await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
+    await page.emulateMedia({ media: 'print', colorScheme: 'dark', contrast: 'more' });
     await expect(page.locator('.print-contact')).toBeVisible();
+    await expect(page.locator('.print-contact a').first()).toHaveCSS('text-decoration-thickness', 'auto');
     await expect(page.locator('#company-1 time')).toBeVisible();
     const companyInfoRows = page.locator('.print-company dl > div');
     await expect(companyInfoRows).toHaveCount(6);
@@ -61,3 +62,33 @@ for (const lang of ['sv', 'en']) {
     await expect(page.locator('details').first()).not.toHaveAttribute('open', '');
   });
 }
+
+test('more contrast strengthens screen boundaries, links and keyboard focus', async ({ page }) => {
+  await page.goto('/en/');
+  const card = page.locator('.company-item').first();
+  const summary = card.locator('summary');
+  const link = page.locator('#daily-diff a').first();
+  const skipLink = page.locator('.skip-link');
+  await expect(summary).toHaveCSS('border-top-width', '0px');
+  await expect(link).toHaveCSS('text-decoration-line', 'none');
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme, contrast: 'more' });
+    await expect(page.locator('html')).toHaveCSS('color-scheme', colorScheme);
+    for (const control of [card, summary, page.locator('#theme-preference')]) {
+      await expect(control).toHaveCSS('border-top-width', '2px');
+      const foreground = await control.evaluate(el => getComputedStyle(el).color);
+      await expect(control).toHaveCSS('border-top-color', foreground);
+    }
+    await expect(link).toHaveCSS('text-decoration-line', 'underline');
+    await expect(link).toHaveCSS('text-decoration-thickness', '2.24px');
+  }
+
+  await page.keyboard.press('Tab');
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toHaveCSS('outline-width', '4px');
+
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(summary).toHaveCSS('border-top-width', '1px');
+  await expect(skipLink).toHaveCSS('outline-width', '3px');
+});

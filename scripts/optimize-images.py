@@ -14,7 +14,8 @@ if magick is None:
     raise SystemExit("ImageMagick 7 (magick) is required; dev-machine supplies it.")
 
 original_total = optimized_total = 0
-for filename, colors in (("social-card.png", 192), ("favicon-512x512.png", 256)):
+for filename, colors in (("social-card-en.png", 192), ("social-card-sv.png", 192),
+                         ("favicon-512x512.png", 256)):
     source = ROOT / "assets/image-sources" / filename
     target = images / filename
     # Reduce the palette with dithering disabled to keep the PNGs compact.

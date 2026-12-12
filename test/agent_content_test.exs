@@ -60,13 +60,13 @@ defmodule Kalyna.AgentContentTest do
     for lang <- ["sv", "en"] do
       markdown = Kalyna.PortfolioMarkdown.render(lang, "https://www.kalyna.se")
 
-      for company <- Kalyna.Experience.companies(), project <- company.projects do
+      for company <- Kalyna.Experience.companies(lang), project <- company.projects do
         for text <- [project.assignment, project.benefit], text do
-          assert markdown =~ Kalyna.Translations.t(lang, text)
+          assert markdown =~ text
         end
 
         for technology <- project.technologies do
-          assert markdown =~ Kalyna.Translations.t(lang, technology)
+          assert markdown =~ technology
         end
       end
     end

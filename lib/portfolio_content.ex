@@ -1,110 +1,9 @@
 defmodule Kalyna.PortfolioContent do
   @moduledoc "Portfolio copy and document structure shared by HTML components and Markdown output."
 
-  @copy %{
-    theme_label: "Tema",
-    light_label: "Ljust",
-    dark_label: "Mörkt",
-    logo_alt: "Kalyna Solutions AB logga",
-    tagline:
-      "Jag är Daniel Jonsson, systemutvecklare och konsult genom Kalyna Solutions AB i Stockholm. Jag hjälper företag med fullstack-utveckling, DevOps och teknisk teamledning, på plats i Stockholmsområdet eller på distans.",
-    contact_heading: "Kontakta mig",
+  @shared %{
     portrait_alt: "Daniel Jonsson",
-    leadership_heading: "Vem håller ihop det tekniska?",
-    leadership_problem:
-      "I ett litet produktteam är det ofta samma personer som ska bygga nästa version, stötta kollegorna och fatta beslut om hur systemet ska utvecklas. När nästa leverans tar all tid blir de större teknikfrågorna lätt liggande. Under tiden behöver teamet bygga vidare på beslut som ännu inte är fattade.",
-    leadership_offer:
-      "Jag går in i teamet och tar ansvar för att reda ut de frågorna och få besluten på plats. Tillsammans med er avgör jag vad som behöver lösas nu, vad som kan vänta och hur vi delar upp arbetet. Sedan är jag med och bygger. Beroende på var teamet behöver mig kan jag jobba med allt från arkitektur och utveckling till tester och driftsättning.",
-    leadership_contact: "Prata med mig om ert team",
-    leadership_example_heading: "Exempel från Consilium",
-    leadership_example:
-      "Jag tog fram arkitekturen för ett konfigurationsverktyg, höll i kunddialogen och byggde stora delar av verktyget tillsammans med teamet. Jag var med från förstudien till överlämningen.",
-    leadership_example_link: "Läs om uppdraget hos Consilium",
     leadership_example_fragment: "#company-11",
-    about_heading: "Om Daniel Jonsson",
-    about_background:
-      "Jag är en systemutvecklare med %{years}+ års erfarenhet av mjukvaruutveckling professionellt inom flera programmeringsspråk. Framförallt har jag arbetat med C#/.NET, men har även gedigen erfarenhet av JavaScript, C++, Python, Swift, HTML och CSS. Jag började programmera som nioåring och har en civilingenjörsexamen i informationsteknik från Chalmers tekniska högskola. Plattformarna som jag har arbetat professionellt med är Windows, Linux, webben, iOS och inbyggda system.",
-    about_approach:
-      "Jag har ett analytiskt sinne, är duktig på att lösa komplexa uppgifter och är snabbt produktiv i nya system. Jag är en människokännare, en bra lagspelare och duktig på att lyssna på mina kunder och kollegor.",
-    projects_heading: "Ett av mina projekt",
-    daily_diff_tagline: "Din dagliga dos tekniknyheter. För dig som bygger.",
-    daily_diff_description:
-      "Hacker News, Lobsters och Programming.dev i en samlad nyhetsöversikt. Byggt för att göra det enkelt att hänga med i de mest uppröstade och diskuterade nyheterna.",
-    daily_diff_read_label: "Läs senaste nyheterna",
-    daily_diff_visit_label: "Besök Daily Diff",
-    daily_diff_image_alt:
-      "Daily Diff – en synthwave-solnedgång över ett lysande cyanblått rutnät.",
-    expertise_heading: "Teknologier & expertis",
-    roles_heading: "Roller",
-    team_leader_role: "Teamledare",
-    lead_developer_role: "Lead-utvecklare",
-    developer_role: "Systemutvecklare",
-    areas_heading: "Områden",
-    platforms_heading: "Plattformar",
-    web_platform: "Webb",
-    architecture_heading: "Arkitektur som teamet kan bygga vidare på",
-    architecture_approach:
-      "När jag tar fram en arkitektur utgår jag från vad systemet behöver klara och hur teamet kommer att arbeta med det. Vilka delar behöver teamet kunna ändra var för sig? Vad behöver vi faktiskt bygga nu? Min erfarenhet av fullstackutveckling och DevOps hjälper mig att göra de avvägningarna och sedan vara med och bygga lösningen.",
-    architecture_agents_heading: "AI-agenter i utvecklingen",
-    architecture_agents:
-      "I det arbetet använder jag också AI-agenter för avgränsade uppgifter, till exempel att kartlägga beroenden, ta fram en prototyp eller skriva tester. Jag bedömer resultatet utifrån hur det passar in i systemet och vad kollegorna behöver kunna förstå och ändra senare.",
-    testimonial_heading: "Vad en tidigare kollega säger",
-    testimonial_quote:
-      "”Daniel var utvecklare i många projekt (konsult), varav vissa med mig. Han tog stort eget ansvar för planering, ledning och utförande, samt direktkontakt med kund. Han var allmänt (även av ledningen) ansedd som en schweizisk armékniv som kunde skickas in i vilket mjukvaruprojekt som helst och glänsa.”",
-    testimonial_attribution: "— Citat från tidigare kollega.",
-    personal_heading: "Utanför jobbet",
-    personal_background:
-      "Jag är gift och pappa till två döttrar. Varje år reser vi till Ukraina för att besöka min frus familj. Som DanOpcode skriver jag och gör videor om mjukvaruutveckling, Linux, öppen källkod och hur man driver egna tjänster.",
-    interests_heading: "Personliga intressen",
-    finance_interest: "Sparande och finans",
-    self_hosting_interest: "Self-hosting, Linux och öppen källkod",
-    elixir_interest: "Funktionell programmering (Elixir) och AI-driven utveckling",
-    health_interest: "Löpning, träning och hälsa",
-    kvadrat_logo_alt: "Kvadrat logga",
-    network_heading: "Del av Kvadrat",
-    network_description:
-      "Medlem i Kvadrat – Sveriges största nätverk av egenföretagare som hjälper företag och organisationer till förändring, med spetskonsulter inom systemutveckling, digitalisering, informationshantering, ledning, organisations- och verksamhetsutveckling.",
-    kvadrat_profile_label: "Se min profil hos Kvadrat",
-    contact_description:
-      "Har du några behov, tankar eller idéer? Du får gärna kontakta mig oavsett anledning.",
-    email_heading: "E-post",
-    phone_heading: "Telefon",
-    gpg_heading: "Publik OpenPGP-nyckel",
-    gpg_fingerprint_label: "Fingeravtryck",
-    gpg_help_label: "Hjälp med OpenPGP",
-    mastodon_description: "Korta inlägg om utveckling och teknik.",
-    mastodon_label: "Följ mig på Mastodon",
-    linkedin_label: "Se min LinkedIn-profil",
-    community_heading: "Följ mig",
-    blog_heading: "Blogg",
-    blog_description: "Personliga tankar om livet och teknik i textformat.",
-    blog_label: "Läs artiklar",
-    youtube_description: "Personliga tankar om livet och teknik i videoformat.",
-    youtube_label: "Titta på videos",
-    kalyna_heading: "Om Kalyna",
-    kalyna_intro:
-      "“Kalyna“ är det ukrainska ordet “Калина“ skrivet med latinska bokstäver. Калина är en växt som på svenska översätts till",
-    plant_link_title: "Wikipedia-artikel om skogsolvon.",
-    plant_link_label: "skogsolvon",
-    kalyna_symbolism:
-      ". Det är en anrik symbol för Ukraina med lång tradition, och dess bär symboliserar hemlandet. Skogsolvon dyker i Ukraina upp i sånger, konst, broderi och poesi. En numera välkänd sång är “",
-    song_link_title: "Wikipedia-artikel om sången 'Ett rött olvon vid ängen'.",
-    song_link_label: "Ett rött olvon vid ängen",
-    song_history: "“ som skrevs 1914; “Ой у лузі червона калина“ är dess originaltitel och",
-    song_video_title: "En grupp personer som sjunger sången 'Ой у лузі червона калина'.",
-    song_video_label: "sjungs fortfarande",
-    company_heading: "Bolagsinformation",
-    legal_name_label: "Juridiskt namn:",
-    registration_label: "Organisationsnummer:",
-    vat_label: "VAT-nummer:",
-    location_label: "Plats:",
-    company_location: "Stockholm, Sverige",
-    registered_office_label: "Säte:",
-    registered_office: "Lidingö kommun, Stockholms län, Sverige",
-    tax_label: "Skattestatus:",
-    company_tax_status: "Godkänd för F-skatt",
-    availability_heading: "Så jobbar jag",
-    availability_description: "Jag tar uppdrag på plats i Stockholmsområdet och på distans.",
     logo_src: "/images/logo.webp",
     company_name: "Kalyna Solutions AB",
     contact_fragment: "#contact",
@@ -149,7 +48,6 @@ defmodule Kalyna.PortfolioContent do
     blog_url: "https://www.danopcode.com/",
     youtube_heading: "YouTube",
     youtube_url: "https://www.youtube.com/@DanOpcode",
-    kalyna_image_alt: "Skogsolvon i blom",
     kalyna_image_src: "/images/kalyna.webp",
     plant_url: "https://sv.wikipedia.org/wiki/Skogsolvon",
     song_url: "https://sv.wikipedia.org/wiki/Ett_r%C3%B6tt_olvon_vid_%C3%A4ngen",
@@ -307,13 +205,18 @@ defmodule Kalyna.PortfolioContent do
 
   def sections, do: @sections
 
-  def value(key), do: Map.fetch!(@copy, key)
+  def value(key), do: Map.fetch!(@shared, key)
 
   def copy(lang, :about_background = key) do
     lang
-    |> Kalyna.Translations.t(value(key))
+    |> Kalyna.Translations.t(key)
     |> String.replace("%{years}", Integer.to_string(Kalyna.Career.years_of_experience()))
   end
 
-  def copy(lang, key), do: Kalyna.Translations.t(lang, value(key))
+  def copy(lang, key) do
+    case Map.fetch(@shared, key) do
+      {:ok, value} -> value
+      :error -> Kalyna.Translations.t(lang, key)
+    end
+  end
 end

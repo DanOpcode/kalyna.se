@@ -5,7 +5,7 @@ defmodule Kalyna.CareerTest do
 
   test "start year matches the earliest documented professional assignment" do
     earliest =
-      Kalyna.Experience.companies()
+      Kalyna.Experience.companies("sv")
       |> Enum.map(&String.to_integer(&1.start_year))
       |> Enum.min()
 
@@ -24,8 +24,8 @@ defmodule Kalyna.CareerTest do
   end
 
   test "localized copy keeps the experience placeholder instead of a hardcoded count" do
-    swedish = Kalyna.PortfolioContent.value(:about_background)
-    english = Kalyna.Translations.t("en", swedish)
+    swedish = Kalyna.Translations.t("sv", :about_background)
+    english = Kalyna.Translations.t("en", :about_background)
 
     for text <- [swedish, english] do
       assert text =~ "%{years}+"

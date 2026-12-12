@@ -65,6 +65,7 @@ defmodule Kalyna.PortfolioContent do
     network_description:
       "Medlem i Kvadrat – Sveriges största nätverk av egenföretagare som hjälper företag och organisationer till förändring, med spetskonsulter inom systemutveckling, digitalisering, informationshantering, ledning, organisations- och verksamhetsutveckling.",
     kvadrat_profile_label: "Se min profil hos Kvadrat",
+    opens_in_new_tab: "öppnas i en ny flik",
     contact_description:
       "Har du några behov, tankar eller idéer? Du får gärna kontakta mig oavsett anledning.",
     email_heading: "E-post",

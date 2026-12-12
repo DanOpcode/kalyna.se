@@ -32,6 +32,25 @@ test('company cards use two columns at 1022px', async ({ page, isMobile }) => {
 });
 
 for (const language of ['sv', 'en']) {
+  test(`${language}: new-tab links announce their behavior`, async ({ page }) => {
+    await page.goto(language === 'en' ? '/en/' : '/');
+    const cue = language === 'en' ? 'opens in a new tab' : 'öppnas i en ny flik';
+    const links = page.locator('a[target="_blank" i]');
+    const destinations = [
+      'https://anlita.kvadrat.se/daniel-jonsson',
+      'https://linkedin.com/in/DanOpcode',
+      'https://www.youtube.com/@DanOpcode',
+    ];
+
+    await expect(links).toHaveCount(destinations.length);
+    for (const href of destinations) {
+      const link = links.and(page.locator(`a[href="${href}"]`));
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      await expect(link).toHaveAccessibleName(new RegExp(`\\(${cue}\\)$`));
+      await expect(link.locator('.sr-only')).toHaveCSS('position', 'absolute');
+    }
+  });
+
   test(`${language}: content, navigation and image loading`, async ({ page, isMobile }) => {
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));

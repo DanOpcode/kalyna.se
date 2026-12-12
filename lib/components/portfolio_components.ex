@@ -497,13 +497,12 @@ defmodule Kalyna.PortfolioComponents do
             <p class="text-slate-600 dark:text-slate-200 mb-4">
               {copy(@lang, :network_description)}
             </p>
-            <a
+            <.new_tab_link
               href={value(:kvadrat_profile_url)}
-              target="_blank"
+              lang={@lang}
+              label={copy(@lang, :kvadrat_profile_label)}
               class="bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 px-6 py-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium inline-block"
-            >
-              {copy(@lang, :kvadrat_profile_label)}
-            </a>
+            />
           </div>
         </div>
       </div>
@@ -650,13 +649,12 @@ defmodule Kalyna.PortfolioComponents do
             <h3 class="font-semibold text-slate-900 dark:text-white mb-2">
               {copy(@lang, :linkedin_heading)}
             </h3>
-            <a
+            <.new_tab_link
               href={value(:linkedin_url)}
-              target="_blank"
+              lang={@lang}
+              label={copy(@lang, :linkedin_label)}
               class="text-blue-600 dark:text-blue-300 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
-            >
-              {copy(@lang, :linkedin_label)}
-            </a>
+            />
           </div>
           <div class="text-center bg-white dark:bg-slate-800 p-6 rounded-lg shadow-sm">
             <div class="w-12 h-12 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
@@ -741,13 +739,12 @@ defmodule Kalyna.PortfolioComponents do
             <p class="text-slate-600 dark:text-slate-200 mb-4">
               {copy(@lang, :youtube_description)}
             </p>
-            <a
+            <.new_tab_link
               href={value(:youtube_url)}
-              target="_blank"
+              lang={@lang}
+              label={copy(@lang, :youtube_label)}
               class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors font-medium inline-block"
-            >
-              {copy(@lang, :youtube_label)}
-            </a>
+            />
           </div>
 
           <div class="text-center bg-white dark:bg-slate-800 p-6 rounded-lg shadow-sm">
@@ -908,6 +905,20 @@ defmodule Kalyna.PortfolioComponents do
         </div>
       </div>
     </section>
+    """
+  end
+
+  # Links use the current tab by default. Use this component for explicit new-tab links.
+  attr(:href, :string, required: true)
+  attr(:lang, :string, required: true)
+  attr(:class, :string, required: true)
+  attr(:label, :string, required: true)
+
+  defp new_tab_link(assigns) do
+    ~H"""
+    <a href={@href} target="_blank" rel="noopener noreferrer" class={@class}>
+      {@label}<span class="sr-only"> ({copy(@lang, :opens_in_new_tab)})</span>
+    </a>
     """
   end
 

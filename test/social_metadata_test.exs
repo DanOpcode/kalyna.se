@@ -2,12 +2,12 @@ defmodule Kalyna.SocialMetadataTest do
   use ExUnit.Case, async: true
 
   @origin "https://www.kalyna.se"
-  @image "#{@origin}/images/social-card.png"
 
   for lang <- ["sv", "en"], source <- [:template, :published] do
     test "#{lang} #{source} has consistent sharing metadata" do
       lang = unquote(lang)
       path = if lang == "en", do: "/en/", else: "/"
+      image = "#{@origin}/images/social-card-#{lang}.png"
 
       title =
         if lang == "en",
@@ -26,8 +26,8 @@ defmodule Kalyna.SocialMetadataTest do
       metadata = metadata(html)
       assert html =~ ~s(rel="canonical" href="#{@origin}#{path}")
       assert metadata["og:url"] == "#{@origin}#{path}"
-      assert metadata["og:image"] == @image
-      assert metadata["twitter:image"] == @image
+      assert metadata["og:image"] == image
+      assert metadata["twitter:image"] == image
       assert metadata["og:image:type"] == "image/png"
       assert metadata["og:image:width"] == "1200"
       assert metadata["og:image:height"] == "630"
@@ -91,16 +91,21 @@ defmodule Kalyna.SocialMetadataTest do
     assert metadata["twitter:title"] == metadata["og:title"]
     assert metadata["og:description"] == "A specific page."
     assert metadata["robots"] == "max-image-preview:large"
+    assert metadata["og:image"] == "#{@origin}/images/social-card-en.png"
     refute html =~ "hreflang="
     refute metadata["og:locale:alternate"]
   end
 
-  test "the deployed preview image matches its declared dimensions" do
-    source = File.read!(Path.expand("../extra/images/social-card.png", __DIR__))
-    deployed = File.read!(Path.expand("../docs/images/social-card.png", __DIR__))
-    assert source == deployed
-    assert <<137, 80, 78, 71, 13, 10, 26, 10, _::binary>> = deployed
-    assert <<_::binary-size(16), 1200::32, 630::32, _::binary>> = deployed
+  for lang <- ["sv", "en"] do
+    test "the #{lang} deployed preview image matches its declared dimensions" do
+      filename = "social-card-#{unquote(lang)}.png"
+      source = File.read!(Path.expand("../extra/images/#{filename}", __DIR__))
+      deployed = File.read!(Path.expand("../docs/images/#{filename}", __DIR__))
+      assert source == deployed
+
+      assert <<137, 80, 78, 71, 13, 10, 26, 10, 13::32, "IHDR", 1200::32, 630::32, _::binary>> =
+               deployed
+    end
   end
 
   defp render(page) do

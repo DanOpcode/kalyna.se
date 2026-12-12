@@ -52,3 +52,34 @@ MIX_ENV=prod mix build
 GitHub Pages serves the committed [`docs/`](docs/) directory from `main`.
 Rebuild after changing site content, templates, or assets, and include the
 generated changes in the same pull request.
+
+### Published asset budgets
+
+Run `mix test test/build_output_test.exs` to check the committed `docs/`
+output. When a CI workflow is added, run these checks against the checked-out
+files GitHub Pages will publish. The checks can also run without fetching Mix
+dependencies.
+
+```sh
+elixir -r test/test_helper.exs -r test/build_output_test.exs -e ''
+```
+
+Baseline measured on December 12, 2026. All sizes are in bytes. HTML and CSS
+limits apply per page, and the image limit covers all files in `docs/images/`.
+
+| Metric | Swedish home | English home | 404 page | Limit |
+| --- | ---: | ---: | ---: | ---: |
+| HTML | 154,393 | 151,795 | 1,186 | 170,000 |
+| HTML (gzip) | 28,079 | 26,817 | 687 | 31,000 |
+| Inline CSS | 36,648 | 36,648 | 417 | 40,000 |
+| Inline CSS (gzip) | 7,918 | 7,918 | 281 | 8,800 |
+| Total published images | | | | 935,000 |
+
+Published images currently total **847,856 bytes** across 36 files. The limits
+leave roughly 10% room for growth. Measurements include content inside
+`<style>` blocks and use Erlang's default gzip compression.
+
+If a check fails, use the reported file sizes to identify what grew. Remove
+unused images from `extra/images/` and rebuild. For intentional growth,
+update the corresponding limit in `test/build_output_test.exs` and record the
+new baseline here.

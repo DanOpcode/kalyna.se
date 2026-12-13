@@ -52,3 +52,5 @@ MIX_ENV=prod mix build
 GitHub Pages serves the committed [`docs/`](docs/) directory from `main`.
 Rebuild after changing site content, templates, or assets, and include the
 generated changes in the same pull request.
+
+The build generates the downloadable vCard from the public contact details.

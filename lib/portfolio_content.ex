@@ -2,6 +2,7 @@ defmodule Kalyna.PortfolioContent do
   @moduledoc "Portfolio copy and document structure shared by HTML components and Markdown output."
 
   @shared %{
+    vcard_path: "/daniel-jonsson.vcf",
     portrait_alt: "Daniel Jonsson",
     leadership_example_fragment: "#company-11",
     logo_src: "/images/logo.webp",

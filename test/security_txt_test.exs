@@ -18,48 +18,11 @@ defmodule Kalyna.SecurityTxtTest do
   test "build expiry advances with the UTC build date" do
     template = File.read!(@source)
 
-    assert SecurityTxt.with_expiry(template, "", ~D[2027-12-31]) ==
+    assert SecurityTxt.with_expiry(template, ~D[2027-12-31]) ==
              template <> "Expires: 2028-12-30T00:00:00Z\n"
 
-    assert SecurityTxt.with_expiry(template, "", ~D[2028-01-01]) ==
+    assert SecurityTxt.with_expiry(template, ~D[2028-01-01]) ==
              template <> "Expires: 2028-12-31T00:00:00Z\n"
-  end
-
-  test "build reuses the expiry across dates and picks up source changes" do
-    template = File.read!(@source)
-    expiry = "Expires: 2027-06-01T00:00:00Z\n"
-    previous = template <> expiry
-
-    assert SecurityTxt.with_expiry(template, previous, ~D[2027-04-30]) == previous
-    assert SecurityTxt.with_expiry(template, previous, ~D[2027-05-01]) == previous
-
-    updated = String.replace(template, "sv, en", "en, sv")
-    assert SecurityTxt.with_expiry(updated, previous, ~D[2027-05-01]) == updated <> expiry
-  end
-
-  test "build renews an expiry exactly 30 days away" do
-    template = File.read!(@source)
-    previous = template <> "Expires: 2027-06-01T00:00:00Z\n"
-
-    assert SecurityTxt.with_expiry(template, previous, ~D[2027-05-02]) ==
-             template <> "Expires: 2028-05-01T00:00:00Z\n"
-  end
-
-  test "build replaces missing, malformed, expired or out-of-range dates" do
-    template = File.read!(@source)
-
-    for fields <- [
-          "",
-          "Expires: tomorrow\n",
-          "Expires: 2027-06-31T00:00:00Z\n",
-          "Expires: 2027-06-01T12:00:00Z\n",
-          "Expires: 2027-06-01T00:00:00Z\nExpires: invalid\n",
-          "Expires: 2027-04-30T00:00:00Z\n",
-          "Expires: 2028-05-02T00:00:00Z\n"
-        ] do
-      assert SecurityTxt.with_expiry(template, template <> fields, ~D[2027-05-01]) ==
-               template <> "Expires: 2028-04-30T00:00:00Z\n"
-    end
   end
 
   test "published file has the required RFC 9116 fields", %{content: content} do

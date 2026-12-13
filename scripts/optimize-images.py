@@ -1,17 +1,28 @@
-"""Regenerate homepage WebP assets and optimized PNGs with ImageMagick.
-
-Run with python3 from any directory; only Python's standard library is needed.
-Original images are retained as the editable source assets.
-"""
+"""Generate the site's WebP, PNG and ICO derivatives with ImageMagick."""
+from argparse import ArgumentParser
 from pathlib import Path
 from shutil import which
 from subprocess import check_output, run
 
 ROOT = Path(__file__).resolve().parents[1]
-images = ROOT / "extra/images"
+parser = ArgumentParser(description=__doc__)
+parser.add_argument("output", type=Path, help="generated site directory")
+output = parser.parse_args().output
+images = output / "images"
 magick = which("magick")
 if magick is None:
-    raise SystemExit("ImageMagick 7 (magick) is required; dev-machine supplies it.")
+    raise SystemExit("ImageMagick 7 (magick) with PNG, JPEG, WebP and ICO support is required.")
+
+images.mkdir(parents=True, exist_ok=True)
+favicon = ROOT / "assets/image-sources/favicon-512x512.png"
+icons = [(size, f"favicon-{size}x{size}.png") for size in (16, 32, 48, 192)]
+icons.append((180, "apple-touch-icon.png"))
+for size, filename in icons:
+    run([magick, str(favicon), "-strip", "-resize", f"{size}x{size}",
+         str(images / filename)], check=True)
+
+run([magick, *(str(images / f"favicon-{size}x{size}.png") for size in (16, 32, 48)),
+     str(output / "favicon.ico")], check=True)
 
 original_total = optimized_total = 0
 for filename, colors in (("social-card-en.png", 192), ("social-card-sv.png", 192),
@@ -27,7 +38,7 @@ for filename, colors in (("social-card-en.png", 192), ("social-card-sv.png", 192
     optimized_total += after
     print(f"{filename}: {before:,} -> {after:,} bytes")
 
-sources = (list(images.iterdir()) + list((ROOT / "assets/logo-sources").glob("*"))
+sources = (list((ROOT / "assets/logo-sources").glob("*"))
            + list((ROOT / "assets/image-sources").glob("*")))
 for source in sorted(sources):
     if source.suffix not in {".png", ".jpg"}:

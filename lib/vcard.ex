@@ -10,10 +10,17 @@ defmodule Kalyna.VCard do
       "N:Jonsson;Daniel;;;",
       "FN:" <> PortfolioContent.value(:portrait_alt),
       "ORG:" <> PortfolioContent.value(:company_name),
+      "TITLE:Software developer and technical team lead",
+      "PHOTO;VALUE=uri:" <>
+        URI.to_string(URI.merge(site_url, PortfolioContent.value(:portrait_one_src))),
       "TEL;TYPE=WORK,VOICE:" <>
         String.replace_prefix(PortfolioContent.value(:phone_url), "tel:", ""),
       "EMAIL;TYPE=INTERNET,WORK:" <> PortfolioContent.value(:email_address),
       "URL:" <> site_url,
+      "URL:" <> PortfolioContent.value(:linkedin_url),
+      "NOTE:Signal: " <>
+        PortfolioContent.value(:signal_username) <>
+        "\\nTelegram: " <> PortfolioContent.value(:telegram_username),
       "END:VCARD",
       ""
     ]

@@ -49,8 +49,18 @@ Chromium using the VM's Playwright installation.
 MIX_ENV=prod mix build
 ```
 
-GitHub Pages serves the committed [`docs/`](docs/) directory from `main`.
-Rebuild after changing site content, templates, or assets, and include the
-generated changes in the same pull request.
+The [Pages workflow](.github/workflows/pages.yml) builds the production site on
+pull requests and publishes the generated `docs/` from `main` once Pages is
+configured to use GitHub Actions.
+
+Until the first workflow deployment succeeds, rebuild after changing site
+content, templates, or assets, and include the generated `docs/` changes in the
+same pull request. After the cutover, the workflow builds the published copy.
+
+For the cutover, verify the pull request build and merge the workflow into
+`main`. In **Settings → Pages**, select **GitHub Actions** as the publishing
+source and confirm that the custom domain is still `www.kalyna.se`. Run
+**Publish GitHub Pages** from `main` in the Actions tab and verify that both
+language versions load on the custom domain.
 
 The build generates the downloadable vCard from the public contact details.

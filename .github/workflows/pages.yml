@@ -1,0 +1,80 @@
+name: Publish GitHub Pages
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    env:
+      MIX_ENV: prod
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: '29.2'
+          elixir-version: '1.20.5'
+          version-type: strict
+
+      - name: Fetch locked dependencies
+        run: mix deps.get --only prod --check-locked
+
+      - name: Build Tableau and Tailwind
+        run: |
+          # Keep the existing expiry so the build can reuse it when appropriate.
+          if [[ -f docs/.well-known/security.txt ]]; then
+            cp docs/.well-known/security.txt "$RUNNER_TEMP/security.txt"
+          fi
+          rm -rf docs
+          if [[ -f "$RUNNER_TEMP/security.txt" ]]; then
+            install -D "$RUNNER_TEMP/security.txt" docs/.well-known/security.txt
+          fi
+          mix build
+
+      - name: Verify generated site
+        run: |
+          test -s docs/index.html
+          test -s docs/en/index.html
+          test -s docs/.well-known/security.txt
+          test -s docs/.well-known/agent-skills/index.json
+          test "$(cat docs/CNAME)" = 'www.kalyna.se'
+          if grep -rEn --include='*.html' 'web_dev_utils|new WebSocket\(' docs; then
+            echo '::error::Development live reload found in production HTML'
+            exit 1
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+          include-hidden-files: true
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

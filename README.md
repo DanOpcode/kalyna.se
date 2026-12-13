@@ -39,6 +39,20 @@ with ImageMagick 7 installed to regenerate the WebP assets and optimized PNGs.
 The original social card and 512px favicon are in `assets/image-sources/`. See the
 [company logo notes](notes/company-logos.md) for logo sources.
 
+## Regenerate the CV PDFs
+
+After updating the CV content, install Chrome or Chromium and run:
+
+```sh
+MIX_ENV=prod mix kalyna.cv
+MIX_ENV=prod mix build
+```
+
+Pass `--chrome /path/to/chrome` to `mix kalyna.cv` if Chromium is installed
+outside the standard locations. The task uses ChromicPDF to render both A4
+documents from the shared portfolio and experience data. Commit the regenerated
+PDFs under `extra/` together with the published copies under `docs/`.
+
 ## Test and publish
 
 Run `mix test` for the Elixir checks. In the [dev-machine](https://gitlab.com/DanOpcode/dev-machine)

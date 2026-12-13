@@ -640,7 +640,7 @@ defmodule Kalyna.PortfolioComponents do
             </h3>
             <a
               href={value(:phone_url)}
-              class="text-green-700 dark:text-green-300 hover:text-green-800 dark:hover:text-blue-400 transition-colors"
+              class="text-green-700 dark:text-green-300 hover:text-green-800 dark:hover:text-green-400 transition-colors"
             >
               {copy(@lang, :phone_number)}
             </a>

@@ -12,9 +12,11 @@
   }
 }
 
-html { color-scheme: light dark; scroll-padding-block: 1.5rem; }
-html.light { color-scheme: light; }
+html { color-scheme: light; scroll-padding-block: 1.5rem; }
 html.dark { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) { color-scheme: dark; }
+}
 body { margin: 0; }
 main, section, .company-item { min-width: 0; }
 a, p, h1, h2, h3, h4, h5, span { overflow-wrap: anywhere; }

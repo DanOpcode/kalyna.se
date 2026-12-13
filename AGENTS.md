@@ -25,7 +25,7 @@ MIX_ENV=prod mix build
 ```
 This runs the `build` alias which executes `tableau.build` and `tailwind default --minify`.
 
-GitHub Pages publishes committed `docs/` files from `main`; it does not run the Elixir build. After source or asset changes, run the production build and include the generated `docs/` changes in the PR.
+Until the first deployment from the Pages workflow succeeds, GitHub Pages publishes committed `docs/` files from `main`. After source or asset changes, run the production build and include the generated `docs/` changes in the PR during this transition. See the README for the cutover steps.
 
 ### Code Formatting
 ```bash

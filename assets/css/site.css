@@ -27,6 +27,21 @@ details[open] > summary .expand-icon { transform: rotate(180deg); }
   summary, select { border: 1px solid ButtonText; }
 }
 
+@media screen and (prefers-contrast: more) and (forced-colors: none) {
+  .company-item,
+  .settings-row :is(nav, label),
+  summary,
+  select { border: 2px solid currentColor; }
+
+  a[href]:not(:has(img)) {
+    text-decoration-line: underline;
+    text-decoration-thickness: .14em;
+    text-underline-offset: .2em;
+  }
+
+  :focus-visible { outline-width: 4px; }
+}
+
 /* Text links are recognizable without relying on hue. */
 #contact a { text-decoration: underline; text-underline-offset: .2em; display: inline-block; padding-block: .25rem; }
 #contact a.openpgp-help-link { display: inline-flex; }

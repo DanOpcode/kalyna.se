@@ -1,5 +1,0 @@
-# Security contact for the Kalyna Solutions AB website.
-Contact: mailto:daniel@kalyna.se
-Canonical: https://www.kalyna.se/.well-known/security.txt
-Preferred-Languages: sv, en
-Expires: 2027-12-12T00:00:00Z

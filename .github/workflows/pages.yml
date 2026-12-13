@@ -34,17 +34,13 @@ jobs:
       - name: Fetch locked dependencies
         run: mix deps.get --only prod --check-locked
 
-      - name: Build Tableau and Tailwind
+      - name: Install ImageMagick
         run: |
-          # Keep the existing expiry so the build can reuse it when appropriate.
-          if [[ -f docs/.well-known/security.txt ]]; then
-            cp docs/.well-known/security.txt "$RUNNER_TEMP/security.txt"
-          fi
-          rm -rf docs
-          if [[ -f "$RUNNER_TEMP/security.txt" ]]; then
-            install -D "$RUNNER_TEMP/security.txt" docs/.well-known/security.txt
-          fi
-          mix build
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick
+
+      - name: Build the production site
+        run: mix build
 
       - name: Verify generated site
         run: |

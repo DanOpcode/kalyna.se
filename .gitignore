@@ -10,8 +10,8 @@
 # Where third-party dependencies like ExDoc output generated docs.
 /doc/
 
-# Staging directory for generated styles before they are inlined.
-/docs/css/
+# Generated site and assets.
+/docs/
 
 # Ignore .fetch files in case you like to edit your project deps locally.
 /.fetch

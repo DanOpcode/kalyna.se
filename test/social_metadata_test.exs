@@ -99,9 +99,7 @@ defmodule Kalyna.SocialMetadataTest do
   for lang <- ["sv", "en"] do
     test "the #{lang} deployed preview image matches its declared dimensions" do
       filename = "social-card-#{unquote(lang)}.png"
-      source = File.read!(Path.expand("../extra/images/#{filename}", __DIR__))
       deployed = File.read!(Path.expand("../docs/images/#{filename}", __DIR__))
-      assert source == deployed
 
       assert <<137, 80, 78, 71, 13, 10, 26, 10, 13::32, "IHDR", 1200::32, 630::32, _::binary>> =
                deployed

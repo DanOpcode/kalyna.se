@@ -23,9 +23,9 @@ engagement; a current rebrand is not automatically the same artwork.
 ## Raster fallbacks
 
 Use original SVG artwork when available. Otherwise, retain the original PNG/JPEG
-in `assets/logo-sources/` and generate a WebP in `extra/images/` using
-`scripts/optimize-images.py`. The homepage serves the WebP; the source originals
-are not published. Do not trace raster artwork into SVGs.
+in `assets/logo-sources/`. The build generates the WebP directly in
+`docs/images/`. The homepage serves that derivative. Do not trace raster
+artwork into SVGs.
 
 The company derivatives are bounded to 528 × 160 pixels, without upscaling, for
 up to 2× their displayed size. Altero uses a 64-colour palette with lossless WebP

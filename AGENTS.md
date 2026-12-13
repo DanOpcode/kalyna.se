@@ -23,9 +23,9 @@ Server runs at http://localhost:4999 with live reload enabled.
 ```bash
 MIX_ENV=prod mix build
 ```
-This runs the `build` alias which executes `tableau.build` and `tailwind default --minify`.
+This builds the site from scratch, generates images with Python 3 and ImageMagick 7, and inlines minified Tailwind CSS.
 
-Until the first deployment from the Pages workflow succeeds, GitHub Pages publishes committed `docs/` files from `main`. After source or asset changes, run the production build and include the generated `docs/` changes in the PR during this transition. See the README for the cutover steps.
+GitHub Actions builds and publishes the site on pushes to `main`. Commit the source artwork and templates. Git ignores the generated `docs/` directory.
 
 ### Code Formatting
 ```bash
@@ -40,7 +40,7 @@ npm test
 
 Browser tests use the current mise-managed `@playwright/cli` and matching Chromium supplied by dev-machine. The VM updates these daily. Do not install or pin a separate project Playwright package or browser.
 
-ExUnit checks restored content in templates and committed output. Playwright builds the production site and tests both languages, experience cards, contact links, images, responsive layout, and theme preferences on desktop and mobile Chromium.
+ExUnit builds the production site and checks generated output and templates. Playwright builds the production site and tests both languages, experience cards, contact links, images, responsive layout, and theme preferences on desktop and mobile Chromium.
 
 ## Architecture
 

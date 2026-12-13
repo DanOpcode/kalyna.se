@@ -35,8 +35,10 @@ defmodule Kalyna.MixProject do
 
   defp aliases do
     [
+      "tableau.server": ["kalyna.images", "tableau.server"],
       build: [
         "kalyna.security_txt",
+        "kalyna.images",
         "tailwind default --minify",
         "kalyna.inline_css"
       ]

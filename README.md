@@ -1,6 +1,6 @@
 # Kalyna
 
-<img src="extra/images/logo-128.webp" alt="Kalyna Solutions logo" width="96" align="right">
+<img src="assets/image-sources/logo.png" alt="Kalyna Solutions logo" width="96" align="right">
 
 Kalyna is the consulting site and portfolio of Daniel Jonsson, a software
 developer based in Stockholm. It showcases his work in full-stack development,
@@ -15,7 +15,8 @@ build also generates Markdown versions of the portfolio.
 
 ## Run locally
 
-From the repository root, with Elixir 1.20 and Erlang/OTP installed, run
+From the repository root, with Elixir 1.20, Erlang/OTP, Python 3, and
+ImageMagick 7 (`magick`) with WebP support installed, run
 
 ```sh
 mix deps.get
@@ -33,15 +34,15 @@ Open [localhost:4999](http://localhost:4999/) for a live-reloading preview.
 | English translations | [`lib/translations.ex`](lib/translations.ex) |
 | Page templates and styles | [`lib/pages/`](lib/pages/) and [`assets/css/site.css`](assets/css/site.css) |
 
-Use `_pages/` for published pages and `_wip/` for unpublished pages. If you
-replace an original image, run [`python3 scripts/optimize-images.py`](scripts/optimize-images.py)
-with ImageMagick 7 installed to regenerate the WebP assets and optimized PNGs.
-The original social card and 512px favicon are in `assets/image-sources/`. See the
-[company logo notes](notes/company-logos.md) for logo sources.
+Use `_pages/` for published pages and `_wip/` for unpublished pages. Edit
+original raster artwork in `assets/image-sources/` or `assets/logo-sources/`.
+The build generates the WebP, PNG, and ICO variants. Restart the preview or
+run `mix kalyna.images` after editing a raster source during a preview session.
+See the [company logo notes](notes/company-logos.md) for logo sources.
 
 ## Test and publish
 
-Run `mix test` for the Elixir checks. In the [dev-machine](https://gitlab.com/DanOpcode/dev-machine)
+Run `mix test` to build and check the production site. In the [dev-machine](https://gitlab.com/DanOpcode/dev-machine)
 environment, `npm test` also checks both languages on desktop and mobile
 Chromium using the VM's Playwright installation.
 
@@ -49,18 +50,9 @@ Chromium using the VM's Playwright installation.
 MIX_ENV=prod mix build
 ```
 
-The [Pages workflow](.github/workflows/pages.yml) builds the production site on
-pull requests and publishes the generated `docs/` from `main` once Pages is
-configured to use GitHub Actions.
+The [Pages workflow](.github/workflows/pages.yml) checks the production build on
+pull requests and publishes the generated `docs/` to `www.kalyna.se` on pushes
+to `main`. Git ignores the generated directory.
 
-Until the first workflow deployment succeeds, rebuild after changing site
-content, templates, or assets, and include the generated `docs/` changes in the
-same pull request. After the cutover, the workflow builds the published copy.
-
-For the cutover, verify the pull request build and merge the workflow into
-`main`. In **Settings → Pages**, select **GitHub Actions** as the publishing
-source and confirm that the custom domain is still `www.kalyna.se`. Run
-**Publish GitHub Pages** from `main` in the Actions tab and verify that both
-language versions load on the custom domain.
-
-The build generates the downloadable vCard from the public contact details.
+The build generates the downloadable vCard and sets `security.txt` to expire
+365 days after the UTC build date.

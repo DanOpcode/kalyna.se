@@ -12,9 +12,9 @@ defmodule Kalyna.PortfolioParityTest do
   broad text normalization:
 
     * HTML-only print/accessibility/presentation values: hero print contact
-      details and portrait label, responsive portrait metadata, the Daily Diff
-      image link label, the vCard download, the plant/song link titles, and the
-      experience "show more"/"show less" labels.
+      details, portrait label, and CV download, responsive portrait metadata,
+      the Daily Diff image link label, the vCard download, the plant/song link
+      titles, and the experience "show more"/"show less" labels.
     * Markdown-only image alt text for the Kvadrat logo. The HTML logo is
       decorative and deliberately uses an empty alt attribute.
 
@@ -31,7 +31,7 @@ defmodule Kalyna.PortfolioParityTest do
   @portfolio_markdown Path.join(@root, "lib/portfolio_markdown.ex")
 
   @html_only_keys %{
-    hero: [:email_address, :email_url, :phone_number, :portrait_alt],
+    hero: [:cv_download, :email_address, :email_url, :phone_number, :portrait_alt],
     about: [:portrait_one_sizes, :portrait_one_srcset],
     daily_diff: [:daily_diff_visit_label],
     contact: [:vcard_download, :vcard_path],

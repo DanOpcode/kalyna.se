@@ -40,6 +40,16 @@ The build generates the WebP, PNG, and ICO variants. Restart the preview or
 run `mix kalyna.images` after editing a raster source during a preview session.
 See the [company logo notes](notes/company-logos.md) for logo sources.
 
+## Generate the CV PDFs
+
+Install Chrome or Chromium before running the production build or development
+server. Both commands generate the Swedish and English A4 CVs from the shared
+portfolio data. Git ignores the generated PDFs under `extra/`.
+
+Set `CHROME_BIN` to the browser executable if it is outside the standard
+locations. To regenerate just the PDFs, run `mix kalyna.cv`. That task also
+accepts `--chrome /path/to/chrome`.
+
 ## Test and publish
 
 Run `mix test` to build and check the production site. In the [dev-machine](https://gitlab.com/DanOpcode/dev-machine)

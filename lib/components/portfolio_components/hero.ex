@@ -41,6 +41,13 @@ defmodule Kalyna.PortfolioComponents.Hero do
         >
           {copy(@lang, :contact_heading)}
         </a>
+        <a
+          href={Kalyna.PortfolioCV.path(@lang)}
+          download
+          class="border border-blue-600 text-blue-700 dark:border-blue-300 dark:text-blue-200 hover:bg-blue-50 dark:hover:bg-slate-800 px-8 py-3 rounded-lg transition-colors font-medium"
+        >
+          {copy(@lang, :cv_download)}
+        </a>
       </div>
     </section>
     """

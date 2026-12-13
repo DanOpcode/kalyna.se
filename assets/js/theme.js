@@ -7,7 +7,7 @@
     const dark = window.themePreference === 'dark' ||
       (window.themePreference === 'system' && media.matches);
     document.documentElement.classList.toggle('dark', dark);
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    document.documentElement.classList.toggle('light', window.themePreference === 'light');
   };
   window.setTheme = (preference) => {
     window.themePreference = ['dark', 'light'].includes(preference) ? preference : 'system';

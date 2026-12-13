@@ -200,6 +200,33 @@ test('theme remains usable when storage is blocked', async ({ page }) => {
   await expect(page.locator('html')).not.toHaveClass('dark');
 });
 
+for (const preference of ['light', 'dark'] as const) {
+  test(`saved ${preference} theme applies on the first frame with page content`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: preference === 'light' ? 'dark' : 'light' });
+    await page.addInitScript(saved => {
+      localStorage.setItem('theme', saved);
+      const sampleFirstFrame = () => {
+        const heading = document.querySelector('h1');
+        if (!heading) {
+          requestAnimationFrame(sampleFirstFrame);
+          return;
+        }
+        document.documentElement.dataset.firstFrame = JSON.stringify({
+          scheme: getComputedStyle(document.documentElement).colorScheme,
+          whiteHeading: getComputedStyle(heading).color === 'rgb(255, 255, 255)',
+        });
+      };
+      requestAnimationFrame(sampleFirstFrame);
+    }, preference);
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-first-frame', JSON.stringify({
+      scheme: preference,
+      whiteHeading: preference === 'dark',
+    }));
+    await expect(page.locator('#theme-preference')).toHaveValue(preference);
+  });
+}
+
 test('page styles and saved theme work without external CSS or theme requests', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
@@ -238,6 +265,15 @@ test.describe('without JavaScript', () => {
       await page.goto(path);
       await expect(page.getByRole('heading', { name: 'Kalyna Solutions AB', exact: true })).toHaveCSS('font-size', (page.viewportSize()?.width ?? 1280) < 640 ? '30px' : '48px');
       await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(0);
+    }
+  });
+
+  test('both languages follow a dark system preference', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    for (const path of ['/', '/en/']) {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { name: 'Kalyna Solutions AB', exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)');
+      await expect(page.locator('#contact')).toHaveCSS('background-color', 'oklch(0.279 0.041 260.031)');
     }
   });
 });

@@ -273,6 +273,29 @@ for (const density of [1, 1.5, 2, 3]) {
   });
 }
 
+async function textContrast(element: Locator) {
+  return element.evaluate(el => {
+    // Canvas resolves computed colors including Tailwind's OKLCH values to sRGB.
+    const context = document.createElement('canvas').getContext('2d')!;
+    function luminance(color: string) {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+      const rgb = Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3)
+        .map(value => value / 255)
+        .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+      return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+    }
+    let background: Element | null = el;
+    while (background && getComputedStyle(background).backgroundColor === 'rgba(0, 0, 0, 0)') {
+      background = background.parentElement;
+    }
+    const foreground = luminance(getComputedStyle(el).color);
+    const backdrop = luminance(getComputedStyle(background!).backgroundColor);
+    return (Math.max(foreground, backdrop) + 0.05) / (Math.min(foreground, backdrop) + 0.05);
+  });
+}
+
 for (const language of ['sv', 'en']) {
   for (const theme of ['light', 'dark']) {
     test(`${language} ${theme}: accessible headings, inline links and green text`, async ({ page }) => {
@@ -294,27 +317,22 @@ for (const language of ['sv', 'en']) {
       }).or(page.locator('a[href^="tel:"]'));
       await expect(greenText).toHaveCount(2);
       for (const element of await greenText.all()) {
-        const ratio = await element.evaluate(el => {
-          // Canvas resolves computed colors including Tailwind's OKLCH values to sRGB.
-          const context = document.createElement('canvas').getContext('2d')!;
-          function luminance(color: string) {
-            context.clearRect(0, 0, 1, 1);
-            context.fillStyle = color;
-            context.fillRect(0, 0, 1, 1);
-            const rgb = Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3)
-              .map(value => value / 255)
-              .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
-            return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
-          }
-          let background: Element | null = el;
-          while (background && getComputedStyle(background).backgroundColor === 'rgba(0, 0, 0, 0)') {
-            background = background.parentElement;
-          }
-          const foreground = luminance(getComputedStyle(el).color);
-          const backdrop = luminance(getComputedStyle(background!).backgroundColor);
-          return (Math.max(foreground, backdrop) + 0.05) / (Math.min(foreground, backdrop) + 0.05);
-        });
-        expect(ratio).toBeGreaterThanOrEqual(4.5);
+        expect(await textContrast(element)).toBeGreaterThanOrEqual(4.5);
+      }
+
+      if (await page.evaluate(() => matchMedia('(hover: hover)').matches)) {
+        const phone = page.locator('a[href^="tel:"]');
+        const hoverColor = await phone.evaluate((link, shade) => {
+          const sample = document.createElement('span');
+          sample.style.color = `var(--color-green-${shade})`;
+          link.append(sample);
+          const color = getComputedStyle(sample).color;
+          sample.remove();
+          return color;
+        }, theme === 'dark' ? 400 : 800);
+        await phone.hover();
+        await expect(phone).toHaveCSS('color', hoverColor);
+        expect(await textContrast(phone)).toBeGreaterThanOrEqual(4.5);
       }
     });
   }

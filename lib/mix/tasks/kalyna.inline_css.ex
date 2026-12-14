@@ -10,14 +10,18 @@ defmodule Mix.Tasks.Kalyna.InlineCss do
     css = File.read!(css_path)
     if String.trim(css) == "", do: Mix.raise("Cannot inline an empty stylesheet")
     style = "<style>#{css}</style>"
+    link = ~s(<link rel="stylesheet" href="/css/site.css">)
 
     for path <- Path.wildcard(Path.join(output, "**/*.html")) do
       html = File.read!(path)
 
-      File.write!(
-        path,
-        String.replace(html, ~s(<link rel="stylesheet" href="/css/site.css">), style)
-      )
+      case :binary.matches(html, link) do
+        [_match] ->
+          File.write!(path, String.replace(html, link, style))
+
+        matches ->
+          Mix.raise("Expected exactly one stylesheet link in #{path}, found #{length(matches)}")
+      end
     end
 
     # Delete only after every page has been written successfully. Development

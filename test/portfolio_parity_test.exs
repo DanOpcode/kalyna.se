@@ -2,7 +2,8 @@ defmodule Kalyna.PortfolioParityTest do
   @moduledoc """
   Guards the HTML and Markdown descriptions of the portfolio against drifting apart.
 
-  HTML comes from `Kalyna.PortfolioComponents` and `Kalyna.ExperienceComponents`.
+  HTML comes from `Kalyna.PortfolioComponents` section modules and
+  `Kalyna.ExperienceComponents`.
   Markdown comes from `Kalyna.PortfolioContent.sections/0` and
   `Kalyna.PortfolioMarkdown`. The checks compare the sections, the content keys,
   and the experience fields used by both renderers.
@@ -25,6 +26,7 @@ defmodule Kalyna.PortfolioParityTest do
 
   @root Path.expand("..", __DIR__)
   @portfolio_components Path.join(@root, "lib/components/portfolio_components.ex")
+  @portfolio_components_dir Path.join(@root, "lib/components/portfolio_components")
   @experience_components Path.join(@root, "lib/components/experience_components.ex")
   @portfolio_markdown Path.join(@root, "lib/portfolio_markdown.ex")
 
@@ -77,7 +79,7 @@ defmodule Kalyna.PortfolioParityTest do
   end
 
   test "the parity check reports a section, key, or experience field added to only one output" do
-    portfolio_source = File.read!(@portfolio_components)
+    portfolio_source = portfolio_component_source()
     experience_source = File.read!(@experience_components)
     markdown_source = File.read!(@portfolio_markdown)
     sections = Kalyna.PortfolioContent.sections()
@@ -92,6 +94,22 @@ defmodule Kalyna.PortfolioParityTest do
     assert_parity_error(
       section_errors(html_without_network.sections, markdown_manifest().sections),
       ":network"
+    )
+
+    # A section that exists only in HTML.
+    html_with_extra_section =
+      html_manifest(
+        String.replace(
+          portfolio_source,
+          "      <.network lang={@lang} />\n",
+          "      <.network lang={@lang} />\n      <.extra_section lang={@lang} />\n"
+        ),
+        experience_source
+      )
+
+    assert_parity_error(
+      section_errors(html_with_extra_section.sections, markdown_manifest().sections),
+      ":extra_section"
     )
 
     # A key that exists only in Markdown.
@@ -156,10 +174,11 @@ defmodule Kalyna.PortfolioParityTest do
     )
   end
 
-  defp html_manifest(
-         portfolio_source \\ File.read!(@portfolio_components),
-         experience_source \\ File.read!(@experience_components)
-       ) do
+  defp html_manifest do
+    html_manifest(portfolio_component_source(), File.read!(@experience_components))
+  end
+
+  defp html_manifest(portfolio_source, experience_source) do
     portfolio = templates(portfolio_source)
     experience = templates(experience_source)
 
@@ -199,6 +218,17 @@ defmodule Kalyna.PortfolioParityTest do
         |> Map.get(:experience_project, "")
         |> field_names("project")
     }
+  end
+
+  defp portfolio_component_source do
+    section_sources =
+      @portfolio_components_dir
+      |> Path.join("**/*.ex")
+      |> Path.wildcard()
+      |> Enum.sort()
+      |> Enum.map(&File.read!/1)
+
+    Enum.join([File.read!(@portfolio_components) | section_sources], "\n")
   end
 
   defp markdown_manifest(

@@ -52,6 +52,8 @@ for (const language of ['sv', 'en']) {
       'https://anlita.kvadrat.se/daniel-jonsson',
       'https://linkedin.com/in/DanOpcode',
       'https://www.youtube.com/@DanOpcode',
+      'https://github.com/DanOpcode',
+      'https://x.com/DanOpcode',
     ]) {
       await expect(page.locator(`a[href="${href}"]`)).toHaveCount(1);
     }

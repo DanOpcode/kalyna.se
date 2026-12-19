@@ -43,8 +43,17 @@ See the [company logo notes](notes/company-logos.md) for logo sources.
 ## Test and publish
 
 Run `mix test` to build and check the production site. In the [dev-machine](https://gitlab.com/DanOpcode/dev-machine)
-environment, `npm test` also checks both languages on desktop and mobile
-Chromium using the VM's Playwright installation.
+environment, install the browser-test dependencies with `npm ci`, then `npm test`
+checks both languages on desktop and mobile Chromium using the VM's Playwright
+installation, including axe accessibility scans in both themes and with
+disclosures closed and open.
+
+```sh
+npm ci
+npm test
+```
+
+Build the production site with:
 
 ```sh
 MIX_ENV=prod mix build

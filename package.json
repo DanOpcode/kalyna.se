@@ -4,5 +4,8 @@
   "scripts": {
     "test": "node scripts/playwright.mjs",
     "test:ui": "node scripts/playwright.mjs --ui"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.0"
   }
 }

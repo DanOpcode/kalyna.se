@@ -108,6 +108,23 @@ defmodule Kalyna.Translations do
     company_tax_status: "Godkänd för F-skatt",
     availability_heading: "Så jobbar jag",
     availability_description: "Jag tar uppdrag på plats i Stockholmsområdet och på distans.",
+    faq_heading: "Vanliga frågor",
+    faq_availability_question: "Tar du uppdrag?",
+    faq_availability_answer: "Jag tar uppdrag på plats i Stockholmsområdet och på distans.",
+    faq_remote_question: "Kan du arbeta på distans?",
+    faq_remote_answer: "Ja, jag tar uppdrag på distans, liksom på plats i Stockholmsområdet.",
+    faq_engagement_question: "Hur kan jag anlita dig?",
+    faq_engagement_answer:
+      "Du kan anlita mig som konsult genom Kalyna Solutions AB. Beroende på vad teamet behöver kan jag bidra som teamledare, lead-utvecklare eller systemutvecklare.",
+    faq_technology_question: "Vilka tekniker och områden arbetar du med?",
+    faq_technology_answer:
+      "Jag arbetar med fullstackutveckling, backend och DevOps. Jag har framförallt arbetat med C#/.NET och har även erfarenhet av JavaScript, C++, Python, Swift, HTML och CSS.",
+    faq_team_question: "Hur hjälper du ett team med tekniska frågor?",
+    faq_team_answer:
+      "Jag går in i teamet och tar ansvar för att reda ut frågorna och få besluten på plats. Tillsammans avgör vi vad som behöver lösas nu, vad som kan vänta och hur vi delar upp arbetet. Sedan är jag med och bygger.",
+    faq_start_question: "Hur kommer vi igång?",
+    faq_start_answer:
+      "Kontakta mig via e-post daniel@kalyna.se eller telefon +46 70 732 98 68. Därefter avgör vi tillsammans vad som behöver lösas nu, vad som kan vänta och hur vi delar upp arbetet.",
     kalyna_image_alt: "Skogsolvon i blom",
     devops_consultant: "DevOps • Konsultuppdrag",
     carmenta_logo_alt: "Carmenta logga",
@@ -368,6 +385,24 @@ defmodule Kalyna.Translations do
     company_tax_status: "Approved for Swedish F-tax",
     availability_heading: "How I work",
     availability_description: "I take on projects on site in the Stockholm area and remotely.",
+    faq_heading: "Frequently asked questions",
+    faq_availability_question: "Do you take on projects?",
+    faq_availability_answer: "I take on projects on site in the Stockholm area and remotely.",
+    faq_remote_question: "Can you work remotely?",
+    faq_remote_answer:
+      "Yes, I take on projects remotely as well as on site in the Stockholm area.",
+    faq_engagement_question: "How can I engage you?",
+    faq_engagement_answer:
+      "You can engage me as a consultant through Kalyna Solutions AB. Depending on what your team needs, I can contribute as a team leader, lead developer or software developer.",
+    faq_technology_question: "What technologies and areas do you work with?",
+    faq_technology_answer:
+      "I work with full-stack development, backend and DevOps. I have primarily worked with C#/.NET, with experience in JavaScript, C++, Python, Swift, HTML and CSS.",
+    faq_team_question: "How do you help a team with technical questions?",
+    faq_team_answer:
+      "I join the team and take responsibility for working through the questions and making sure decisions are made. Together we work out what to tackle now, what can wait and how to break up the work. Then I help build it.",
+    faq_start_question: "How do we get started?",
+    faq_start_answer:
+      "Contact me by email at daniel@kalyna.se or by phone on +46 70 732 98 68. After that, we work out together what needs to be tackled now, what can wait and how to break up the work.",
     kalyna_image_alt: "Viburnum in bloom",
     devops_consultant: "DevOps • Consulting assignment",
     carmenta_logo_alt: "Carmenta logo",

@@ -65,6 +65,15 @@ defmodule Kalyna.PortfolioContent do
     company_vat: "SE559386845701"
   }
 
+  @faq [
+    {:faq_availability_question, :faq_availability_answer},
+    {:faq_remote_question, :faq_remote_answer},
+    {:faq_engagement_question, :faq_engagement_answer},
+    {:faq_technology_question, :faq_technology_answer},
+    {:faq_team_question, :faq_team_answer},
+    {:faq_start_question, :faq_start_answer}
+  ]
+
   @sections [
     {:hero,
      [
@@ -212,10 +221,26 @@ defmodule Kalyna.PortfolioContent do
        {:paragraph, [:tax_label, " ", :company_tax_status]},
        {:heading, 3, [:availability_heading]},
        {:paragraph, [:availability_description]}
+     ]},
+    {:faq,
+     [
+       {:heading, 2, [:faq_heading]}
+       | Enum.flat_map(@faq, fn {question_key, answer_key} ->
+           [{:heading, 3, [question_key]}, {:paragraph, [answer_key]}]
+         end)
      ]}
   ]
 
   def sections, do: @sections
+
+  def faq(lang) do
+    Enum.map(@faq, fn {question_key, answer_key} ->
+      %{
+        question: copy(lang, question_key),
+        answer: copy(lang, answer_key)
+      }
+    end)
+  end
 
   def value(key), do: Map.fetch!(@shared, key)
 

@@ -118,6 +118,24 @@ defmodule Kalyna.RootLayout do
                 "@type" => "CollegeOrUniversity",
                 "@id" => chalmers_id,
                 "name" => "Chalmers University of Technology"
+              },
+              %{
+                "@type" => "FAQPage",
+                "@id" => "#{base_url}/#faq",
+                "mainEntity" =>
+                  Enum.map(
+                    Kalyna.PortfolioContent.faq(lang),
+                    fn %{question: question, answer: answer} ->
+                      %{
+                        "@type" => "Question",
+                        "name" => question,
+                        "acceptedAnswer" => %{
+                          "@type" => "Answer",
+                          "text" => answer
+                        }
+                      }
+                    end
+                  )
               }
             ]
           })

@@ -45,6 +45,8 @@ defmodule Kalyna.PortfolioContent do
       "https://keys.mailvelope.com/pks/lookup?op=get&search=0xB94F1E8215E408604E02B35ED724EEFED54E4E35",
     mastodon_heading: "Mastodon",
     mastodon_url: "https://mastodon.social/@DanOpcode",
+    github_heading: "GitHub",
+    x_heading: "X",
     linkedin_heading: "LinkedIn",
     linkedin_url: "https://linkedin.com/in/DanOpcode",
     github_url: "https://github.com/DanOpcode",
@@ -173,7 +175,13 @@ defmodule Kalyna.PortfolioContent do
        {:paragraph, [{:link, :blog_url, [:blog_label]}]},
        {:heading, 3, [:mastodon_heading]},
        {:paragraph, [:mastodon_description]},
-       {:paragraph, [{:link, :mastodon_url, [:mastodon_label]}]}
+       {:paragraph, [{:link, :mastodon_url, [:mastodon_label]}]},
+       {:heading, 3, [:github_heading]},
+       {:paragraph, [:github_description]},
+       {:paragraph, [{:link, :github_url, [:github_label]}]},
+       {:heading, 3, [:x_heading]},
+       {:paragraph, [:x_description]},
+       {:paragraph, [{:link, :x_url, [:x_label]}]}
      ]},
     {:about_kalyna,
      [

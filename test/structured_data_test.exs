@@ -77,7 +77,15 @@ defmodule Kalyna.StructuredDataTest do
                "https://www.danopcode.com/"
              ]
 
-      for key <- [:kvadrat_profile_url, :mastodon_url, :linkedin_url, :youtube_url, :blog_url] do
+      for key <- [
+            :kvadrat_profile_url,
+            :mastodon_url,
+            :linkedin_url,
+            :youtube_url,
+            :blog_url,
+            :x_url,
+            :github_url
+          ] do
         assert html =~ ~s(href="#{Kalyna.PortfolioContent.value(key)}")
       end
     end

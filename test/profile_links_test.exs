@@ -1,17 +1,19 @@
 defmodule Kalyna.ProfileLinksTest do
   use ExUnit.Case, async: true
 
+  @github_url "https://github.com/DanOpcode"
+
   @profiles [
-    {:github_url, "https://github.com/DanOpcode", :github_label,
-     %{"sv" => "Se min GitHub-profil", "en" => "View my GitHub profile"}},
     {:x_url, "https://x.com/DanOpcode", :x_label,
      %{"sv" => "Följ mig på X", "en" => "Follow me on X"}}
   ]
 
   for lang <- ["sv", "en"], source <- [:template, :published] do
-    test "#{lang} #{source} links GitHub and X in the current tab with clear labels" do
+    test "#{lang} #{source} links X in the current tab with clear labels" do
       lang = unquote(lang)
       html = render(unquote(source), lang)
+
+      refute html =~ ~r/<a\b[^>]*\bhref="#{Regex.escape(@github_url)}"/
 
       for {url_key, url, label_key, labels} <- @profiles do
         assert Kalyna.PortfolioContent.value(url_key) == url
@@ -31,12 +33,15 @@ defmodule Kalyna.ProfileLinksTest do
     end
   end
 
-  test "visible GitHub and X links match Person sameAs in both languages" do
+  test "visible X link matches Person sameAs and GitHub remains in sameAs only" do
     for path <- ["/", "/en/"] do
       html = File.read!(Path.expand("../docs#{path}index.html", __DIR__))
       [_, json] = Regex.run(~r/<script type="application\/ld\+json">(.*?)<\/script>/s, html)
       graph = JSON.decode!(json)["@graph"]
       person = Enum.find(graph, &(&1["@type"] == "Person"))
+
+      assert @github_url in person["sameAs"]
+      refute html =~ ~r/<a\b[^>]*\bhref="#{Regex.escape(@github_url)}"/
 
       for {_, url, _, _} <- @profiles do
         assert url in person["sameAs"]
@@ -46,10 +51,12 @@ defmodule Kalyna.ProfileLinksTest do
   end
 
   for {directory, lang} <- [{"", "sv"}, {"en/", "en"}] do
-    test "#{directory} Markdown includes the GitHub and X profile links" do
+    test "#{directory} Markdown includes the X profile link and omits GitHub" do
       directory = unquote(directory)
       lang = unquote(lang)
       markdown = File.read!(Path.expand("../docs/#{directory}index.md", __DIR__))
+
+      refute markdown =~ @github_url
 
       for {_, url, label_key, _} <- @profiles do
         label = Kalyna.Translations.t(lang, label_key)

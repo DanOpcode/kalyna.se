@@ -12,29 +12,42 @@ defmodule Mix.Tasks.Kalyna.Cv do
     browser = if chrome, do: [chrome_executable: chrome], else: []
 
     {:ok, _} = Application.ensure_all_started(:chromic_pdf)
-    {:ok, renderer} = ChromicPDF.start_link(browser)
+
+    {profile, 0} =
+      System.cmd("mktemp", ["-d", Path.join(System.tmp_dir!(), "kalyna-cv.XXXXXXXX")])
+
+    profile = String.trim_trailing(profile, "\n")
 
     try do
-      for lang <- ["sv", "en"] do
-        relative = String.trim_leading(Kalyna.PortfolioCV.path(lang), "/")
-        output = Path.join(config.include_dir, relative)
-        File.mkdir_p!(Path.dirname(output))
-        html = Kalyna.PortfolioCV.render(lang, config.url)
+      # Chrome requires a separate profile for its remote debugging pipe.
+      quoted_profile = "'" <> String.replace(profile, "'", "'\\''") <> "'"
+      browser = Keyword.put(browser, :chrome_args, "--user-data-dir=#{quoted_profile}")
+      {:ok, renderer} = ChromicPDF.start_link(browser)
 
-        :ok =
-          ChromicPDF.print_to_pdf({:html, html},
-            output: output,
-            print_to_pdf: %{
-              "printBackground" => true,
-              "preferCSSPageSize" => true,
-              "generateTaggedPDF" => true
-            }
-          )
+      try do
+        for lang <- ["sv", "en"] do
+          relative = String.trim_leading(Kalyna.PortfolioCV.path(lang), "/")
+          output = Path.join(config.include_dir, relative)
+          File.mkdir_p!(Path.dirname(output))
+          html = Kalyna.PortfolioCV.render(lang, config.url)
 
-        Mix.shell().info("Wrote #{output}")
+          :ok =
+            ChromicPDF.print_to_pdf({:html, html},
+              output: output,
+              print_to_pdf: %{
+                "printBackground" => true,
+                "preferCSSPageSize" => true,
+                "generateTaggedPDF" => true
+              }
+            )
+
+          Mix.shell().info("Wrote #{output}")
+        end
+      after
+        Supervisor.stop(renderer)
       end
     after
-      Supervisor.stop(renderer)
+      File.rm_rf!(profile)
     end
   end
 end

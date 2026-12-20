@@ -7,7 +7,7 @@ for (const [path, lang] of [['/', 'sv'], ['/en/', 'en']]) {
     await page.goto(path);
     const canonical = 'https://www.kalyna.se' + path;
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
-    const socialImagePath = `/images/social-card-${lang}.png`;
+    const socialImagePath = `/images/social-portrait-${lang}.png`;
     const socialImageUrl = new URL(socialImagePath, canonical).href;
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', socialImageUrl);
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', socialImageUrl);

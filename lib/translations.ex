@@ -265,7 +265,7 @@ defmodule Kalyna.Translations do
     site_description: "Egenkonsult i Stockholm som erbjuder fullstack-utveckling.",
     skip_to_content: "Hoppa till innehållet",
     social_image_alt:
-      "Kalyna Solutions AB: fullstack-utveckling i Stockholm, med kalynabär och kretsbanor över stadens silhuett.",
+      "Kalyna Solutions AB erbjuder fullstackutveckling, DevOps och teknisk teamledning. Porträtt av Daniel Jonsson mot en bakgrund av Västra Långängskärret på Lidingö.",
     experience_heading: "Professionell erfarenhet",
     experience_intro: "Företag jag arbetat med.",
     experience_present: "pågående",
@@ -543,7 +543,7 @@ defmodule Kalyna.Translations do
     site_description: "Independent consultant in Stockholm offering full-stack development.",
     skip_to_content: "Skip to content",
     social_image_alt:
-      "Kalyna Solutions AB: full-stack development in Stockholm, with kalyna berries and circuit traces above the skyline.",
+      "Kalyna Solutions AB offers full-stack development, DevOps and technical team leadership. Portrait of Daniel Jonsson against a backdrop of Västra Långängskärret on Lidingö.",
     experience_heading: "Professional experience",
     experience_intro: "Companies I have worked with.",
     experience_present: "present",

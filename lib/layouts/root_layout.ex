@@ -17,7 +17,7 @@ defmodule Kalyna.RootLayout do
 
   def template(assigns) do
     lang = Map.get(assigns.page, :lang, "sv")
-    social_image = if lang == "en", do: "social-card-en.png", else: "social-card-sv.png"
+    social_image = if lang == "en", do: "social-portrait-en.png", else: "social-portrait-sv.png"
     permalink = Map.get(assigns.page, :permalink, "/")
     base_url = assigns.site.config.url
     organization_id = "#{base_url}/#organization"

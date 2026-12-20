@@ -35,3 +35,7 @@ tableau_new-*.tar
 /playwright-report/
 /test-results/
 /.playwright-cli/
+
+# Generated CV downloads.
+/extra/daniel-jonsson-cv.pdf
+/extra/en/daniel-jonsson-cv.pdf

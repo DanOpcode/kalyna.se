@@ -1,0 +1,82 @@
+@page {
+  size: A4;
+  margin: 15mm 17mm 17mm;
+
+  @bottom-left {
+    content: "Daniel Jonsson · kalyna.se";
+    color: #435d65;
+    font: 8pt system-ui, sans-serif;
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    color: #435d65;
+    font: 8pt system-ui, sans-serif;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #172d35;
+  font: 10pt/1.42 system-ui, sans-serif;
+  orphans: 3;
+  widows: 3;
+}
+
+.masthead {
+  background: #12363e;
+  color: white;
+  padding: 8mm;
+  border-bottom: 1.5mm solid #5cc5b3;
+  print-color-adjust: exact;
+}
+
+.masthead p {
+  color: #c9ede6;
+  font-size: 11pt;
+  margin: 1mm 0 4mm;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  break-after: avoid;
+}
+
+h1 { font: bold 34pt/1.05 Georgia, serif; }
+h2 {
+  color: #176056;
+  font: bold 17pt/1.15 Georgia, serif;
+  margin: 5mm 0 2mm;
+}
+h3 { font-size: 11pt; }
+h4 { font-size: 10pt; }
+p { margin: 0 0 1.5mm; }
+a { color: inherit; text-underline-offset: .15em; }
+
+address {
+  display: flex;
+  gap: 5mm;
+  font-style: normal;
+  font-size: 9pt;
+}
+
+article {
+  border-top: .25mm solid #bacdcd;
+  padding: 2.5mm 0 1mm;
+  break-inside: avoid;
+}
+
+.company-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5mm;
+  break-after: avoid;
+}
+
+.company-heading a { text-decoration: none; }
+.company-heading p { color: #435d65; }
+.dates { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.earlier { padding: 1.7mm 0 .4mm; }

@@ -46,6 +46,8 @@ jobs:
         run: |
           test -s docs/index.html
           test -s docs/en/index.html
+          test -s docs/daniel-jonsson-cv.pdf
+          test -s docs/en/daniel-jonsson-cv.pdf
           test -s docs/.well-known/security.txt
           test -s docs/.well-known/agent-skills/index.json
           test "$(cat docs/CNAME)" = 'www.kalyna.se'

@@ -26,17 +26,16 @@ defmodule Kalyna.MixProject do
       {:tableau, "~> 0.31.0"},
       {:tailwind, "~> 0.5.1", runtime: Mix.env() == :dev},
       {:phoenix_live_view, "~> 1.2.12"},
-      {:tableau_dev_server, "~> 0.1.0", only: :dev}
-
-      # {:dep_from_hexpm, "~> 0.3.0"},
-      # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"}
+      {:tableau_dev_server, "~> 0.1.0", only: :dev},
+      {:chromic_pdf, "~> 1.17", runtime: false}
     ]
   end
 
   defp aliases do
     [
-      "tableau.server": ["kalyna.images", "tableau.server"],
+      "tableau.server": ["kalyna.cv", "kalyna.images", "tableau.server"],
       build: [
+        "kalyna.cv",
         "kalyna.security_txt",
         "kalyna.images",
         "tailwind default --minify",

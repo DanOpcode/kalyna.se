@@ -10,6 +10,7 @@ defmodule Kalyna.PortfolioComponents do
   import Kalyna.PortfolioComponents.Contact, only: [contact: 1]
   import Kalyna.PortfolioComponents.DailyDiff, only: [daily_diff: 1]
   import Kalyna.PortfolioComponents.Expertise, only: [expertise: 1]
+  import Kalyna.PortfolioComponents.Faq, only: [faq: 1]
   import Kalyna.PortfolioComponents.Hero, only: [hero: 1]
   import Kalyna.PortfolioComponents.Leadership, only: [leadership: 1]
   import Kalyna.PortfolioComponents.Network, only: [network: 1]
@@ -106,6 +107,9 @@ defmodule Kalyna.PortfolioComponents do
 
       <!-- Company Information Section -->
       <.company_information lang={@lang} />
+
+      <!-- FAQ Section -->
+      <.faq lang={@lang} />
 
       <footer class="flex justify-center px-4 pb-8 pt-4">
         <img

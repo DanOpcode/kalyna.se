@@ -16,6 +16,7 @@ defmodule Kalyna.StructuredDataTest do
       person = Map.fetch!(graph, "Person")
       service = Map.fetch!(graph, "Service")
       university = Map.fetch!(graph, "CollegeOrUniversity")
+      faq_page = Map.fetch!(graph, "FAQPage")
       assert organization["@type"] == "Organization"
       assert organization["@id"] == "https://www.kalyna.se/#organization"
       assert organization["name"] == "Kalyna Solutions AB"
@@ -46,6 +47,8 @@ defmodule Kalyna.StructuredDataTest do
       assert university["@id"] == "https://www.kalyna.se/#chalmers-university-of-technology"
       assert university["name"] == "Chalmers University of Technology"
       assert person["alumniOf"] == %{"@id" => university["@id"]}
+      assert faq_page["@id"] == "https://www.kalyna.se/#faq"
+      assert length(faq_page["mainEntity"]) in 5..8
 
       assert person["knowsAbout"] ==
                Enum.map(

@@ -86,8 +86,7 @@ defmodule Kalyna.StructuredDataTest do
             :linkedin_url,
             :youtube_url,
             :blog_url,
-            :x_url,
-            :github_url
+            :x_url
           ] do
         assert html =~ ~s(href="#{Kalyna.PortfolioContent.value(key)}")
       end

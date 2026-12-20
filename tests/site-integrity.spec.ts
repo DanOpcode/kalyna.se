@@ -1,5 +1,7 @@
 import { test, expect } from 'playwright/test';
 
+const AXE_SOURCE = require.resolve('axe-core/axe.min.js');
+
 for (const [path, lang] of [['/', 'sv'], ['/en/', 'en']]) {
   test(lang + ': canonical formats, discovery and local resources remain consistent', async ({ page, request }) => {
     await page.goto(path);
@@ -65,23 +67,34 @@ for (const [path, lang] of [['/', 'sv'], ['/en/', 'en']]) {
     ]) expect(index).toContain(fact);
   });
 
-  test(lang + ': axe accessibility review (provide AXE_SOURCE)', async ({ page }) => {
-    test.skip(!process.env.AXE_SOURCE, 'Set AXE_SOURCE to a local axe-core script; no project runtime dependency required.');
+  test(lang + ': axe accessibility scan covers themes and disclosures', async ({ page }) => {
     await page.goto(path);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.addScriptTag({ path: process.env.AXE_SOURCE! });
+    await page.addScriptTag({ path: AXE_SOURCE });
+    const scan = async (label: string) => {
+      const violations = await page.evaluate(async () => {
+        const result = await (window as any).axe.run(document, {
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }
+        });
+        return result.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }));
+      });
+      expect(violations, label).toEqual([]);
+    };
+    const details = page.locator('details');
+    const disclosureCount = await details.count();
+    expect(disclosureCount).toBeGreaterThan(0);
     for (const theme of ['light', 'dark']) {
       await page.locator('#theme-preference').selectOption(theme);
-      for (const open of [false, true]) {
-        if (open) await page.locator('summary').first().click();
-        const violations = await page.evaluate(async () => {
-          const result = await (window as any).axe.run(document, {
-            runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }
-          });
-          return result.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }));
-        });
-        expect(violations, theme + (open ? ' open' : ' closed')).toEqual([]);
-        if (open) await page.locator('summary').first().click();
+      await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /dark/ : /light/);
+      await expect(page.locator('details[open]')).toHaveCount(0);
+      await scan(theme + ' closed');
+      for (let index = 0; index < disclosureCount; index++) {
+        const disclosure = details.nth(index);
+        await disclosure.locator('summary').click();
+        await expect(disclosure).toHaveAttribute('open', '');
+        await scan(theme + ' open disclosure ' + (index + 1));
+        await disclosure.locator('summary').click();
+        await expect(page.locator('details[open]')).toHaveCount(0);
       }
     }
   });

@@ -118,7 +118,7 @@ defmodule Kalyna.Translations do
       "Du kan anlita mig som konsult genom Kalyna Solutions AB. Beroende på vad teamet behöver kan jag bidra som teamledare, lead-utvecklare eller systemutvecklare.",
     faq_technology_question: "Vilka tekniker och områden arbetar du med?",
     faq_technology_answer:
-      "Jag arbetar med fullstackutveckling, backend och DevOps. Jag har framförallt arbetat med C#/.NET och har även erfarenhet av JavaScript, C++, Python, Swift, HTML och CSS.",
+      "Jag brinner för Linux och trivs i hela kedjan från arkitektur och utveckling till DevOps med pipelines, CI/CD, containrar och driftsättning. Jag har arbetat professionellt med Windows, Linux, webben, iOS och inbyggda system. Jag rör mig gärna mellan objektorienterad och funktionell programmering och använder agentisk utveckling med AI-agenter där det gör nytta. Med min erfarenhet kan jag fatta välgrundade arkitektur- och teknikbeslut och sedan vara med och bygga lösningen.",
     faq_team_question: "Hur hjälper du ett team med tekniska frågor?",
     faq_team_answer:
       "Jag går in i teamet och tar ansvar för att reda ut frågorna och få besluten på plats. Tillsammans avgör vi vad som behöver lösas nu, vad som kan vänta och hur vi delar upp arbetet. Sedan är jag med och bygger.",
@@ -396,7 +396,7 @@ defmodule Kalyna.Translations do
       "You can engage me as a consultant through Kalyna Solutions AB. Depending on what your team needs, I can contribute as a team leader, lead developer or software developer.",
     faq_technology_question: "What technologies and areas do you work with?",
     faq_technology_answer:
-      "I work with full-stack development, backend and DevOps. I have primarily worked with C#/.NET, with experience in JavaScript, C++, Python, Swift, HTML and CSS.",
+      "I have a real passion for Linux and enjoy the whole chain from architecture and development to DevOps with pipelines, CI/CD, containers and deployment. I have worked professionally with Windows, Linux, the web, iOS and embedded systems. I like moving between object-oriented and functional programming, and I use agentic development with AI agents where it adds value. With my experience, I can make well-founded architecture and technology decisions and then help build the solution.",
     faq_team_question: "How do you help a team with technical questions?",
     faq_team_answer:
       "I join the team and take responsibility for working through the questions and making sure decisions are made. Together we work out what to tackle now, what can wait and how to break up the work. Then I help build it.",
